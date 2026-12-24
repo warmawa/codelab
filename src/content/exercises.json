@@ -1,0 +1,2015 @@
+{
+  "python-1": {
+    "title": "打印自我介绍",
+    "prompt": "读入一个名字（一行），输出两行内容：\n第一行：Hello, 名字!\n第二行：我正在学 Python\n\n例如输入：小明\n输出：\nHello, 小明!\n我正在学 Python",
+    "starter": "name = input()\n# 在下面输出两行内容\nprint(\"Hello, \" + name + \"!\")\n",
+    "tests": [
+      {
+        "stdin": "小明\n",
+        "expected": "Hello, 小明!\n我正在学 Python\n"
+      },
+      {
+        "stdin": "CodeLab\n",
+        "expected": "Hello, CodeLab!\n我正在学 Python\n"
+      }
+    ],
+    "hints": [
+      "input() 已经把名字读进了变量 name，第一行用字符串拼接输出即可。",
+      "第二行不需要变量，直接写 print(\"我正在学 Python\")。"
+    ],
+    "answer": "name = input()\nprint(\"Hello, \" + name + \"!\")\nprint(\"我正在学 Python\")\n"
+  },
+  "python-2": {
+    "title": "明年几岁",
+    "prompt": "读入两行：第一行是姓名，第二行是年龄（字符串）。把年龄用 int() 转成整数，输出「姓名 明年 年龄+1 岁」。\n\n例如输入：\n小红\n17\n输出：小红 明年 18 岁",
+    "starter": "name = input()\nage = input()\nage_next = int(age)\n# 提示：age_next 现在等于原来的年龄，请改成明年的年龄\nprint(name + \" 明年 \" + str(age_next) + \" 岁\")\n",
+    "tests": [
+      {
+        "stdin": "小红\n17\n",
+        "expected": "小红 明年 18 岁\n"
+      },
+      {
+        "stdin": "小刚\n20\n",
+        "expected": "小刚 明年 21 岁\n"
+      },
+      {
+        "stdin": "小码\n7\n",
+        "expected": "小码 明年 8 岁\n"
+      }
+    ],
+    "hints": [
+      "int(age) 会把字符串变成整数，整数可以直接做加法。",
+      "把 age_next = int(age) 改成 age_next = int(age) + 1，其他不用动。"
+    ],
+    "answer": "name = input()\nage = input()\nage_next = int(age) + 1\nprint(name + \" 明年 \" + str(age_next) + \" 岁\")\n"
+  },
+  "python-3": {
+    "title": "判断奇数还是偶数",
+    "prompt": "读入一个整数 n，如果 n 是偶数输出「偶数」，否则输出「奇数」。\n\n例如输入 4，输出：偶数；输入 7，输出：奇数。",
+    "starter": "n = int(input())\n# 用 n % 2 判断奇偶并输出结果\nprint(\"待实现\")\n",
+    "tests": [
+      {
+        "stdin": "4\n",
+        "expected": "偶数\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "奇数\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "偶数\n"
+      }
+    ],
+    "hints": [
+      "n % 2 的结果是 0 或 1：0 表示偶数，1 表示奇数。",
+      "用 if n % 2 == 0: 下面缩进写 print(\"偶数\")，再用 else: 写 print(\"奇数\")。"
+    ],
+    "answer": "n = int(input())\nif n % 2 == 0:\n    print(\"偶数\")\nelse:\n    print(\"奇数\")\n"
+  },
+  "python-4": {
+    "title": "1 到 n 求和",
+    "prompt": "读入一个正整数 n，用 for 循环计算 1 + 2 + … + n 并输出结果。\n\n例如输入 5，输出：15；输入 100，输出：5050。",
+    "starter": "n = int(input())\ntotal = 0\n# 用 for 循环把 1 到 n 累加到 total\nprint(total)\n",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "15\n"
+      },
+      {
+        "stdin": "100\n",
+        "expected": "5050\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "1\n"
+      },
+      {
+        "stdin": "2\n",
+        "expected": "3\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "range(1, n + 1) 会依次生成 1 到 n 的整数。",
+      "循环体里写 total += i，注意缩进 4 个空格，print 要写在循环外面。"
+    ],
+    "answer": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n"
+  },
+  "python-5": {
+    "title": "数单词 + 转大写",
+    "prompt": "读入一行英文句子，第一行输出单词个数，第二行输出整句的大写形式。\n\n例如输入：Hello world\n输出：\n2\nHELLO WORLD",
+    "starter": "s = input()\nwords = s.split()\nprint(len(words))\n# 再把 s 转成大写输出\nprint(s)\n",
+    "tests": [
+      {
+        "stdin": "hello world\n",
+        "expected": "2\nHELLO WORLD\n"
+      },
+      {
+        "stdin": "I love Python\n",
+        "expected": "3\nI LOVE PYTHON\n"
+      },
+      {
+        "stdin": "code\n",
+        "expected": "1\nCODE\n"
+      }
+    ],
+    "hints": [
+      "split() 会按空格把句子切成单词列表，len(words) 就是单词个数。",
+      "用 s.upper() 得到大写字符串，把第二行 print(s) 改成 print(s.upper())。"
+    ],
+    "answer": "s = input()\nwords = s.split()\nprint(len(words))\nprint(s.upper())\n"
+  },
+  "python-6": {
+    "title": "用函数求平方和",
+    "prompt": "补全函数 sum_squares(n)，让它返回 1² + 2² + … + n²。读入整数 n，输出 sum_squares(n) 的结果。\n\n例如 n = 3，输出：14（1 + 4 + 9）",
+    "starter": "def sum_squares(n):\n    total = 0\n    # 用 for 循环累加每个数的平方\n    return total\n\nn = int(input())\nprint(sum_squares(n))\n",
+    "tests": [
+      {
+        "stdin": "3\n",
+        "expected": "14\n"
+      },
+      {
+        "stdin": "5\n",
+        "expected": "55\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "1\n"
+      }
+    ],
+    "hints": [
+      "在循环里用 i * i 算出平方，再加到 total 上。",
+      "循环写成 for i in range(1, n + 1):，循环体是 total += i * i。"
+    ],
+    "answer": "def sum_squares(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i * i\n    return total\n\nn = int(input())\nprint(sum_squares(n))\n"
+  },
+  "python-7": {
+    "title": "单词词频统计",
+    "prompt": "读入一行用空格分隔的英文单词，用字典统计每个单词出现的次数，按单词第一次出现的顺序输出，每行格式为「单词: 次数」。\n\n例如输入：apple banana apple\n输出：\napple: 2\nbanana: 1",
+    "starter": "words = input().split()\ncount = {}\n# 用字典 count 统计每个单词出现的次数\nfor w in words:\n    count[w] = 1\nfor w, n in count.items():\n    print(w + \": \" + str(n))\n",
+    "tests": [
+      {
+        "stdin": "apple banana apple\n",
+        "expected": "apple: 2\nbanana: 1\n"
+      },
+      {
+        "stdin": "a a a b\n",
+        "expected": "a: 3\nb: 1\n"
+      },
+      {
+        "stdin": "cat\n",
+        "expected": "cat: 1\n"
+      },
+      {
+        "stdin": "b a b c a\n",
+        "expected": "b: 2\na: 2\nc: 1\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "遍历每个单词 w：如果 w 已经在字典里，就把次数加 1；否则把次数设为 1。",
+      "用 if w in count: count[w] += 1，否则写 else: count[w] = 1。"
+    ],
+    "answer": "words = input().split()\ncount = {}\nfor w in words:\n    if w in count:\n        count[w] += 1\n    else:\n        count[w] = 1\nfor w, n in count.items():\n    print(w + \": \" + str(n))\n"
+  },
+  "c-1": {
+    "title": "打印问候语",
+    "prompt": "读入一个名字（不含空格），输出 Hello, 名字!（单独一行）。\n\n例如输入：小明\n输出：Hello, 小明!",
+    "starter": "#include <stdio.h>\n\nint main() {\n    char name[50];\n    scanf(\"%s\", name);\n    // 输出 Hello, 名字!\n    printf(\"Hello!\\n\");\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "小明\n",
+        "expected": "Hello, 小明!\n"
+      },
+      {
+        "stdin": "CodeLab\n",
+        "expected": "Hello, CodeLab!\n"
+      }
+    ],
+    "hints": [
+      "printf 的 %s 格式符可以输出 char 数组（字符串）：printf(\"Hello, %s!\\n\", name);",
+      "把 printf(\"Hello!\\n\"); 改成 printf(\"Hello, %s!\\n\", name);"
+    ],
+    "answer": "#include <stdio.h>\n\nint main() {\n    char name[50];\n    scanf(\"%s\", name);\n    printf(\"Hello, %s!\\n\", name);\n    return 0;\n}\n"
+  },
+  "c-2": {
+    "title": "两数之和与平均值",
+    "prompt": "读入两个整数 a 和 b（用空格或换行分隔），第一行输出它们的和，第二行输出平均值（保留 2 位小数）。\n\n例如输入：3 4\n输出：\n和: 7\n平均: 3.50",
+    "starter": "#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    int sum = a + b;\n    printf(\"和: %d\\n\", sum);\n    // 计算平均值并保留两位小数输出\n    printf(\"平均: %.2f\\n\", 0.0);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3 4\n",
+        "expected": "和: 7\n平均: 3.50\n"
+      },
+      {
+        "stdin": "10 20\n",
+        "expected": "和: 30\n平均: 15.00\n"
+      },
+      {
+        "stdin": "1 2\n",
+        "expected": "和: 3\n平均: 1.50\n"
+      }
+    ],
+    "hints": [
+      "两个 int 相除会丢掉小数部分，要除以 2.0 才能得到小数结果。",
+      "把 printf(\"平均: %.2f\\n\", 0.0); 改成 printf(\"平均: %.2f\\n\", sum / 2.0);"
+    ],
+    "answer": "#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    int sum = a + b;\n    printf(\"和: %d\\n\", sum);\n    printf(\"平均: %.2f\\n\", sum / 2.0);\n    return 0;\n}\n"
+  },
+  "c-3": {
+    "title": "秒数换算",
+    "prompt": "读入一个整数 n（总秒数），把它换算成「时 分 秒」并输出。\n\n例如输入：3661\n输出：1 时 1 分 1 秒",
+    "starter": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // 用 / 和 % 算出小时、分钟、秒\n    printf(\"待实现\\n\");\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3661\n",
+        "expected": "1 时 1 分 1 秒\n"
+      },
+      {
+        "stdin": "59\n",
+        "expected": "0 时 0 分 59 秒\n"
+      },
+      {
+        "stdin": "7200\n",
+        "expected": "2 时 0 分 0 秒\n"
+      }
+    ],
+    "hints": [
+      "小时 = n / 3600；剩下的秒数 = n % 3600。",
+      "分钟 = 剩下的秒数 / 60，秒 = 剩下的秒数 % 60；最后 printf(\"%d 时 %d 分 %d 秒\\n\", h, m, s);"
+    ],
+    "answer": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int h = n / 3600;\n    int rest = n % 3600;\n    int m = rest / 60;\n    int s = rest % 60;\n    printf(\"%d 时 %d 分 %d 秒\\n\", h, m, s);\n    return 0;\n}\n"
+  },
+  "c-4": {
+    "title": "成绩等级判断",
+    "prompt": "读入一个整数成绩（0~100），按下面的规则输出等级：\n90 及以上输出 A；80~89 输出 B；70~79 输出 C；60~69 输出 D；60 以下输出 不及格。\n\n例如输入 82，输出：B",
+    "starter": "#include <stdio.h>\n\nint main() {\n    int score;\n    scanf(\"%d\", &score);\n    // 用 if / else if 判断等级\n    printf(\"待实现\\n\");\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "95\n",
+        "expected": "A\n"
+      },
+      {
+        "stdin": "82\n",
+        "expected": "B\n"
+      },
+      {
+        "stdin": "59\n",
+        "expected": "不及格\n"
+      }
+    ],
+    "hints": [
+      "从高分往低分判断：先判断 score >= 90，再 else if (score >= 80)……",
+      "最后一个 else 直接输出 不及格，不需要再写条件。"
+    ],
+    "answer": "#include <stdio.h>\n\nint main() {\n    int score;\n    scanf(\"%d\", &score);\n    if (score >= 90) {\n        printf(\"A\\n\");\n    } else if (score >= 80) {\n        printf(\"B\\n\");\n    } else if (score >= 70) {\n        printf(\"C\\n\");\n    } else if (score >= 60) {\n        printf(\"D\\n\");\n    } else {\n        printf(\"不及格\\n\");\n    }\n    return 0;\n}\n"
+  },
+  "c-5": {
+    "title": "1 到 n 求和",
+    "prompt": "读入一个正整数 n，用 for 循环计算 1 + 2 + … + n 并输出。\n\n例如输入 5，输出：15；输入 100，输出：5050。",
+    "starter": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int sum = 0;\n    // 用 for 循环累加 1 到 n\n    printf(\"待实现\\n\");\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "15\n"
+      },
+      {
+        "stdin": "100\n",
+        "expected": "5050\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "1\n"
+      }
+    ],
+    "hints": [
+      "循环写成 for (int i = 1; i <= n; i++)。",
+      "循环体里写 sum += i;，循环结束后 printf(\"%d\\n\", sum);"
+    ],
+    "answer": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int sum = 0;\n    for (int i = 1; i <= n; i++) {\n        sum += i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
+  },
+  "c-6": {
+    "title": "数组的最大值与总和",
+    "prompt": "先读入整数 n，再读入 n 个整数存入数组。输出这组数的最大值与总和。\n\n例如输入：\n5\n3 9 2 7 4\n输出：\n最大值: 9\n总和: 25",
+    "starter": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int a[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n    int max = a[0];\n    int sum = 0;\n    // 遍历数组，更新 max 和 sum\n    printf(\"最大值: %d\\n\", max);\n    printf(\"总和: %d\\n\", sum);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n3 9 2 7 4\n",
+        "expected": "最大值: 9\n总和: 25\n"
+      },
+      {
+        "stdin": "3\n-5 10 0\n",
+        "expected": "最大值: 10\n总和: 5\n"
+      },
+      {
+        "stdin": "1\n42\n",
+        "expected": "最大值: 42\n总和: 42\n"
+      },
+      {
+        "stdin": "5\n7 7 -3 0 7\n",
+        "expected": "最大值: 7\n总和: 18\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "用 for (int i = 0; i < n; i++) 依次访问 a[i]。",
+      "如果 a[i] > max 就把 max 更新为 a[i]；每次循环都执行 sum += a[i];"
+    ],
+    "answer": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int a[100];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n    int max = a[0];\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        if (a[i] > max) {\n            max = a[i];\n        }\n        sum += a[i];\n    }\n    printf(\"最大值: %d\\n\", max);\n    printf(\"总和: %d\\n\", sum);\n    return 0;\n}\n"
+  },
+  "c-7": {
+    "title": "递归求阶乘",
+    "prompt": "读入一个非负整数 n，用递归函数 factorial(n) 计算 n! 并输出。规定 0! = 1。\n\n例如输入 5，输出：120",
+    "starter": "#include <stdio.h>\n\nint factorial(int n) {\n    // 递归：0! 和 1! 都等于 1\n    return 1;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", factorial(n));\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "120\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "1\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "5040\n"
+      }
+    ],
+    "hints": [
+      "递归要有结束条件：if (n <= 1) return 1;",
+      "否则返回 n 乘以 factorial(n - 1)：return n * factorial(n - 1);"
+    ],
+    "answer": "#include <stdio.h>\n\nint factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", factorial(n));\n    return 0;\n}\n"
+  },
+  "cpp-1": {
+    "title": "cout 输出问候语",
+    "prompt": "读入一个名字（不含空格），用 cout 输出 Hello, 名字!（换行）。\n\n例如输入：小明\n输出：Hello, 小明!",
+    "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    cin >> name;\n    // 这里输出 Hello, 名字!\n    cout << \"Hello!\" << endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "小明\n",
+        "expected": "Hello, 小明!\n"
+      },
+      {
+        "stdin": "CodeLab\n",
+        "expected": "Hello, CodeLab!\n"
+      }
+    ],
+    "hints": [
+      "cout 可以用 << 连续输出多段内容，字符串之间用 << 连接。",
+      "把那一行改成：cout << \"Hello, \" << name << \"!\" << endl;"
+    ],
+    "answer": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    cin >> name;\n    cout << \"Hello, \" << name << \"!\" << endl;\n    return 0;\n}\n"
+  },
+  "cpp-2": {
+    "title": "明年几岁",
+    "prompt": "读入姓名和年龄（用空格分隔），输出「姓名 明年 年龄+1 岁」。\n\n例如输入：小明 17\n输出：小明 明年 18 岁",
+    "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    int age;\n    cin >> name >> age;\n    int nextAge = age;\n    // 把 nextAge 改成明年的年龄再输出\n    cout << name << \" 明年 \" << nextAge << \" 岁\" << endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "小明 17\n",
+        "expected": "小明 明年 18 岁\n"
+      },
+      {
+        "stdin": "小码 20\n",
+        "expected": "小码 明年 21 岁\n"
+      }
+    ],
+    "hints": [
+      "age 已经是整数，直接加 1 就是明年的年龄。",
+      "把 int nextAge = age; 改成 int nextAge = age + 1;"
+    ],
+    "answer": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    int age;\n    cin >> name >> age;\n    int nextAge = age + 1;\n    cout << name << \" 明年 \" << nextAge << \" 岁\" << endl;\n    return 0;\n}\n"
+  },
+  "cpp-3": {
+    "title": "判断奇数还是偶数",
+    "prompt": "读入一个整数 n，如果它是偶数输出「偶数」，否则输出「奇数」。\n\n例如输入 8，输出：偶数；输入 7，输出：奇数。",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // 用 n % 2 判断奇偶并输出\n    cout << \"待实现\" << endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "4\n",
+        "expected": "偶数\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "奇数\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "偶数\n"
+      }
+    ],
+    "hints": [
+      "n % 2 == 0 表示 n 能被 2 整除，也就是偶数。",
+      "用 if (n % 2 == 0) { cout << \"偶数\" << endl; } else { cout << \"奇数\" << endl; }"
+    ],
+    "answer": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n % 2 == 0) {\n        cout << \"偶数\" << endl;\n    } else {\n        cout << \"奇数\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  "cpp-4": {
+    "title": "1 到 n 求和",
+    "prompt": "读入一个正整数 n，用 for 循环计算 1 + 2 + … + n 并输出。\n\n例如输入 100，输出：5050",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int sum = 0;\n    // 用 for 循环把 1 到 n 加到 sum 上\n    cout << \"待实现\" << endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "15\n"
+      },
+      {
+        "stdin": "100\n",
+        "expected": "5050\n"
+      },
+      {
+        "stdin": "10\n",
+        "expected": "55\n"
+      }
+    ],
+    "hints": [
+      "循环写成 for (int i = 1; i <= n; i++)，循环体是 sum += i;",
+      "循环结束后输出 cout << sum << endl;"
+    ],
+    "answer": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int sum = 0;\n    for (int i = 1; i <= n; i++) {\n        sum += i;\n    }\n    cout << sum << endl;\n    return 0;\n}\n"
+  },
+  "cpp-5": {
+    "title": "字符串长度与倒序",
+    "prompt": "读入一个单词 s（不含空格），第一行输出它的长度，第二行输出它的倒序。\n\n例如输入：hello\n输出：\n5\nolleh",
+    "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    cout << s.length() << endl;\n    // 用 for 循环从最后一个字符往前输出，实现倒序\n    cout << s << endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "hello\n",
+        "expected": "5\nolleh\n"
+      },
+      {
+        "stdin": "CodeLab\n",
+        "expected": "7\nbaLedoC\n"
+      },
+      {
+        "stdin": "a\n",
+        "expected": "1\na\n"
+      }
+    ],
+    "hints": [
+      "最后一个字符的下标是 s.length() - 1，第一个字符的下标是 0。",
+      "写 for (int i = s.length() - 1; i >= 0; i--) { cout << s[i]; }，最后再输出 endl 换行。"
+    ],
+    "answer": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    cout << s.length() << endl;\n    for (int i = s.length() - 1; i >= 0; i--) {\n        cout << s[i];\n    }\n    cout << endl;\n    return 0;\n}\n"
+  },
+  "cpp-6": {
+    "title": "递归求最大公约数",
+    "prompt": "读入两个正整数 a 和 b，用递归函数 gcd(a, b) 求最大公约数。\n辗转相除法：当 b 为 0 时结果是 a；否则 gcd(a, b) = gcd(b, a % b)。\n\n例如输入：12 18\n输出：最大公约数: 6",
+    "starter": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    // 辗转相除法的递归写法\n    return 1;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << \"最大公约数: \" << gcd(a, b) << endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "12 18\n",
+        "expected": "最大公约数: 6\n"
+      },
+      {
+        "stdin": "7 13\n",
+        "expected": "最大公约数: 1\n"
+      },
+      {
+        "stdin": "100 75\n",
+        "expected": "最大公约数: 25\n"
+      },
+      {
+        "stdin": "0 5\n",
+        "expected": "最大公约数: 5\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "先写结束条件：if (b == 0) return a;",
+      "否则递归调用自己：return gcd(b, a % b);"
+    ],
+    "answer": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    if (b == 0) {\n        return a;\n    }\n    return gcd(b, a % b);\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << \"最大公约数: \" << gcd(a, b) << endl;\n    return 0;\n}\n"
+  },
+  "java-1": {
+    "title": "Scanner 读入名字并问候",
+    "prompt": "用 Scanner 读入一个名字（不含空格），输出 Hello, 名字!（换行）。\n\n例如输入：小明\n输出：Hello, 小明!",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.next();\n        // 输出 Hello, 名字!\n        System.out.println(\"Hello!\");\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "小明\n",
+        "expected": "Hello, 小明!\n"
+      },
+      {
+        "stdin": "CodeLab\n",
+        "expected": "Hello, CodeLab!\n"
+      }
+    ],
+    "hints": [
+      "Java 里用 + 号可以把字符串和变量拼接起来。",
+      "把输出改成：System.out.println(\"Hello, \" + name + \"!\");"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.next();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}\n"
+  },
+  "java-2": {
+    "title": "明年你几岁",
+    "prompt": "用 Scanner 读入一个整数年龄，输出「明年你 年龄+1 岁」。\n\n例如输入 17，输出：明年你 18 岁",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int age = sc.nextInt();\n        int nextAge = age;\n        // 把 nextAge 改成明年的年龄\n        System.out.println(\"明年你 \" + nextAge + \" 岁\");\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "17\n",
+        "expected": "明年你 18 岁\n"
+      },
+      {
+        "stdin": "20\n",
+        "expected": "明年你 21 岁\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "明年你 1 岁\n"
+      },
+      {
+        "stdin": "-1\n",
+        "expected": "明年你 0 岁\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "nextAge 是 int 类型，直接写 age + 1 即可。",
+      "把 int nextAge = age; 改成 int nextAge = age + 1;"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int age = sc.nextInt();\n        int nextAge = age + 1;\n        System.out.println(\"明年你 \" + nextAge + \" 岁\");\n    }\n}\n"
+  },
+  "java-3": {
+    "title": "判断奇数还是偶数",
+    "prompt": "用 Scanner 读入一个整数 n，如果是偶数输出「偶数」，否则输出「奇数」。\n\n例如输入 4，输出：偶数；输入 7，输出：奇数。",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // 判断奇偶并输出\n        System.out.println(\"待实现\");\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "4\n",
+        "expected": "偶数\n"
+      },
+      {
+        "stdin": "7\n",
+        "expected": "奇数\n"
+      },
+      {
+        "stdin": "0\n",
+        "expected": "偶数\n"
+      }
+    ],
+    "hints": [
+      "n % 2 == 0 说明 n 是偶数。",
+      "用 if (n % 2 == 0) { System.out.println(\"偶数\"); } else { System.out.println(\"奇数\"); }"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        if (n % 2 == 0) {\n            System.out.println(\"偶数\");\n        } else {\n            System.out.println(\"奇数\");\n        }\n    }\n}\n"
+  },
+  "java-4": {
+    "title": "1 到 n 求和",
+    "prompt": "用 Scanner 读入一个正整数 n，用 for 循环计算 1 + 2 + … + n 并输出。\n\n例如输入 100，输出：5050",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        // 用 for 循环累加 1 到 n\n        System.out.println(\"待实现\");\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "15\n"
+      },
+      {
+        "stdin": "100\n",
+        "expected": "5050\n"
+      },
+      {
+        "stdin": "10\n",
+        "expected": "55\n"
+      }
+    ],
+    "hints": [
+      "循环写成 for (int i = 1; i <= n; i++)，循环体是 sum += i;",
+      "最后输出 System.out.println(sum);"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        for (int i = 1; i <= n; i++) {\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}\n"
+  },
+  "java-5": {
+    "title": "数组的总和与最大值",
+    "prompt": "先读入整数 n，再读入 n 个整数存入数组，输出总和与最大值。\n\n例如输入：\n5\n3 9 2 7 4\n输出：\n总和: 25\n最大值: 9",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextInt();\n        }\n        // 遍历数组，计算总和与最大值并输出\n        System.out.println(\"待实现\");\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n3 9 2 7 4\n",
+        "expected": "总和: 25\n最大值: 9\n"
+      },
+      {
+        "stdin": "3\n-5 10 0\n",
+        "expected": "总和: 5\n最大值: 10\n"
+      },
+      {
+        "stdin": "1\n42\n",
+        "expected": "总和: 42\n最大值: 42\n"
+      }
+    ],
+    "hints": [
+      "定义 int sum = 0; 和 int max = arr[0];，然后用 for 循环遍历数组。",
+      "循环里：sum += arr[i]; 如果 arr[i] > max，就把 max 更新为 arr[i]。"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextInt();\n        }\n        int sum = 0;\n        int max = arr[0];\n        for (int i = 0; i < n; i++) {\n            sum += arr[i];\n            if (arr[i] > max) {\n                max = arr[i];\n            }\n        }\n        System.out.println(\"总和: \" + sum);\n        System.out.println(\"最大值: \" + max);\n    }\n}\n"
+  },
+  "java-6": {
+    "title": "递归求和",
+    "prompt": "补全静态方法 sumTo(n)，用递归返回 1 + 2 + … + n。读入 n，输出 sumTo(n) 的结果。\n\n例如 n = 5，输出：15",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    static int sumTo(int n) {\n        // 递归：n 为 1 时返回 1\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(sumTo(n));\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n",
+        "expected": "15\n"
+      },
+      {
+        "stdin": "100\n",
+        "expected": "5050\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "1\n"
+      }
+    ],
+    "hints": [
+      "先写结束条件：if (n == 1) return 1;",
+      "否则返回 n 加上 sumTo(n - 1)：return n + sumTo(n - 1);"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    static int sumTo(int n) {\n        if (n == 1) {\n            return 1;\n        }\n        return n + sumTo(n - 1);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(sumTo(n));\n    }\n}\n"
+  },
+  "js-1": {
+    "title": "声明变量并输出",
+    "prompt": "声明一个变量 message，保存字符串 \"Hello, JavaScript!\"，并用 console.log(message) 输出它。",
+    "starter": "// 声明变量 message，保存 \"Hello, JavaScript!\"\nlet message = \"Hello\";\n\nconsole.log(message);\n",
+    "tests": [
+      {
+        "expr": "message",
+        "expected": "Hello, JavaScript!"
+      },
+      {
+        "expr": "typeof message",
+        "expected": "string"
+      },
+      {
+        "expr": "message.length",
+        "expected": "18"
+      }
+    ],
+    "hints": [
+      "把引号里的内容换成完整的 Hello, JavaScript!，注意逗号、空格和感叹号。",
+      "代码写成：let message = \"Hello, JavaScript!\"; console.log(message);"
+    ],
+    "answer": "let message = \"Hello, JavaScript!\";\nconsole.log(message);\n"
+  },
+  "js-2": {
+    "title": "类型转换",
+    "prompt": "把字符串 \"42\" 用 Number() 转成数字存入变量 num；把数字 123 用 String() 转成字符串存入变量 text。",
+    "starter": "let num = \"42\";\nlet text = 123;\n",
+    "tests": [
+      {
+        "expr": "num + 8",
+        "expected": "50"
+      },
+      {
+        "expr": "typeof num",
+        "expected": "number"
+      },
+      {
+        "expr": "text + \"!\"",
+        "expected": "123!"
+      }
+    ],
+    "hints": [
+      "Number(\"42\") 得到数字 42；String(123) 得到字符串 \"123\"。",
+      "把两行改成：let num = Number(\"42\"); let text = String(123);"
+    ],
+    "answer": "let num = Number(\"42\");\nlet text = String(123);\n"
+  },
+  "js-3": {
+    "title": "写一个成绩判断函数",
+    "prompt": "写一个函数 checkScore(score)：score 大于等于 60 返回 \"及格\"，否则返回 \"不及格\"。",
+    "starter": "function checkScore(score) {\n  // 在这里写判断逻辑\n  return \"待实现\";\n}\n",
+    "tests": [
+      {
+        "expr": "checkScore(90)",
+        "expected": "及格"
+      },
+      {
+        "expr": "checkScore(59)",
+        "expected": "不及格"
+      },
+      {
+        "expr": "checkScore(60)",
+        "expected": "及格"
+      }
+    ],
+    "hints": [
+      "用 if (score >= 60) 判断，满足时直接 return \"及格\"。",
+      "否则 return \"不及格\"（或者用三元运算符 score >= 60 ? \"及格\" : \"不及格\"）。"
+    ],
+    "answer": "function checkScore(score) {\n  if (score >= 60) {\n    return \"及格\";\n  }\n  return \"不及格\";\n}\n"
+  },
+  "js-4": {
+    "title": "filter 与 map 组合",
+    "prompt": "写一个函数 doubleEvens(arr)：用 filter 取出数组中的偶数，再用 map 把它们都乘以 2，返回新数组。\n\n例如 doubleEvens([1, 2, 3, 4]) 返回 [4, 8]。",
+    "starter": "function doubleEvens(arr) {\n  // 先 filter 出偶数，再 map 乘 2\n  return arr;\n}\n",
+    "tests": [
+      {
+        "expr": "doubleEvens([1, 2, 3, 4]).join(\",\")",
+        "expected": "4,8"
+      },
+      {
+        "expr": "doubleEvens([]).join(\",\")",
+        "expected": ""
+      },
+      {
+        "expr": "doubleEvens([0, 5, 7]).join(\",\")",
+        "expected": "0"
+      },
+      {
+        "expr": "doubleEvens([-2, 3, 0]).join(\",\")",
+        "expected": "-4,0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "arr.filter(x => x % 2 === 0) 会得到只含偶数的新数组。",
+      "接着 .map(x => x * 2) 把每个偶数乘 2，最后 return 这个结果。"
+    ],
+    "answer": "function doubleEvens(arr) {\n  return arr.filter(x => x % 2 === 0).map(x => x * 2);\n}\n"
+  },
+  "js-5": {
+    "title": "箭头函数与默认参数",
+    "prompt": "用箭头函数写一个 square(n)，返回 n 的平方；再写一个 add(a, b = 0) 函数，b 默认是 0，返回 a + b。",
+    "starter": "// 在这里写 square 和 add\nconst square = (n) => n;\nfunction add(a, b) { return a; }\n",
+    "tests": [
+      {
+        "expr": "square(6)",
+        "expected": "36"
+      },
+      {
+        "expr": "add(3, 4)",
+        "expected": "7"
+      },
+      {
+        "expr": "add(5)",
+        "expected": "5"
+      }
+    ],
+    "hints": [
+      "箭头函数写成 const square = (n) => n * n;",
+      "默认参数的写法是 function add(a, b = 0) { return a + b; }"
+    ],
+    "answer": "const square = (n) => n * n;\nfunction add(a, b = 0) {\n  return a + b;\n}\n"
+  },
+  "js-6": {
+    "title": "带方法的对象",
+    "prompt": "创建一个对象 student，包含：\n- name: \"小明\"\n- scores: [88, 92, 79]\n- 方法 avg()：返回 scores 数组的平均分\n\n例如 student.avg() 的结果保留一位小数是 86.3。",
+    "starter": "const student = {\n  name: \"小明\",\n  scores: [88, 92, 79],\n  avg() {\n    // 计算平均分并返回\n    return 0;\n  }\n};\n",
+    "tests": [
+      {
+        "expr": "student.name",
+        "expected": "小明"
+      },
+      {
+        "expr": "student.scores.length",
+        "expected": "3"
+      },
+      {
+        "expr": "student.avg().toFixed(1)",
+        "expected": "86.3"
+      },
+      {
+        "expr": "student.avg() > 80",
+        "expected": "true",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "在 avg() 里用 this.scores 访问成绩数组，先循环求和。",
+      "求和后除以数组长度：return sum / this.scores.length;"
+    ],
+    "answer": "const student = {\n  name: \"小明\",\n  scores: [88, 92, 79],\n  avg() {\n    let sum = 0;\n    for (let i = 0; i < this.scores.length; i++) {\n      sum += this.scores[i];\n    }\n    return sum / this.scores.length;\n  }\n};\n"
+  },
+  "html-1": {
+    "title": "补全页面骨架",
+    "prompt": "补全 HTML 基础结构，让页面包含：<!DOCTYPE html>、<html>、<head>、<title>、<body>，并添加一个 <h1> 标题「我的第一个网页」。",
+    "starter": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>我的第一个网页</title>\n  </head>\n  <body>\n    <!-- 在这里写一个 h1 标题 -->\n  </body>\n</html>\n",
+    "tests": [
+      {
+        "type": "doctype",
+        "expect": "html",
+        "label": "声明了 <!DOCTYPE html>"
+      },
+      {
+        "type": "dom",
+        "selector": "html",
+        "exact": 1,
+        "label": "包含唯一的 <html> 根元素"
+      },
+      {
+        "type": "dom",
+        "selector": "head",
+        "min": 1,
+        "label": "包含 <head>"
+      },
+      {
+        "type": "dom",
+        "selector": "head title",
+        "min": 1,
+        "text": "我的第一个网页",
+        "label": "<title> 设置了标题“我的第一个网页”"
+      },
+      {
+        "type": "dom",
+        "selector": "body",
+        "min": 1,
+        "label": "包含 <body>"
+      },
+      {
+        "type": "dom",
+        "selector": "body h1",
+        "min": 1,
+        "text": "我的第一个网页",
+        "label": "<body> 内有 <h1> 标题“我的第一个网页”"
+      }
+    ],
+    "hints": [
+      "在 <body> 里面写一个 <h1> 标签，标签内容就是标题文字。",
+      "写成：<h1>我的第一个网页</h1>，放在 <!-- 注释 --> 的位置。"
+    ],
+    "answer": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>我的第一个网页</title>\n  </head>\n  <body>\n    <h1>我的第一个网页</h1>\n  </body>\n</html>\n"
+  },
+  "html-2": {
+    "title": "列表、链接与加粗",
+    "prompt": "创建一个无序列表（<ul>），里面至少放 3 个 <li> 列表项；列表中要包含一个链接 <a href=\"...\"> 和一处加粗文字 <strong>。内容自拟。",
+    "starter": "<h2>我的爱好</h2>\n<ul>\n  <li>听音乐</li>\n</ul>\n",
+    "tests": [
+      {
+        "type": "dom",
+        "selector": "ul",
+        "min": 1,
+        "label": "包含无序列表 <ul>"
+      },
+      {
+        "type": "dom",
+        "selector": "ul > li",
+        "min": 3,
+        "label": "<ul> 的直接子项至少 3 个 <li>"
+      },
+      {
+        "type": "dom",
+        "selector": "ul li a[href]",
+        "min": 1,
+        "attr": "href",
+        "nonEmptyAttr": true,
+        "label": "列表中有带 href 的 <a> 链接"
+      },
+      {
+        "type": "dom",
+        "selector": "ul li strong",
+        "min": 1,
+        "label": "列表中有 <strong> 加粗文字"
+      }
+    ],
+    "hints": [
+      "在 <ul> 和 </ul> 之间再添加两个 <li>…</li>。",
+      "链接写成 <a href=\"https://www.runoob.com/\">文字</a>，加粗写成 <strong>文字</strong>，都可以放进 <li> 里。"
+    ],
+    "answer": "<h2>我的爱好</h2>\n<ul>\n  <li><strong>听音乐</strong>：放松心情的好方式</li>\n  <li>打篮球：周末和朋友一起运动</li>\n  <li>学编程：看看 <a href=\"https://www.runoob.com/\">菜鸟教程</a> 的文档</li>\n</ul>\n"
+  },
+  "html-3": {
+    "title": "表格与表单",
+    "prompt": "制作一个信息登记页面，包含：\n1. 一个 <table> 表格，其中有 <tr> 行和 <th> 表头\n2. 一个 <form> 表单，其中有文本输入框、密码输入框（type=\"password\"）和提交按钮 <button>",
+    "starter": "<h2>课程报名</h2>\n<table>\n  <tr><th>姓名</th><th>班级</th></tr>\n  <tr><td>小明</td><td>一班</td></tr>\n</table>\n<form>\n  <input type=\"text\" placeholder=\"姓名\">\n</form>\n",
+    "tests": [
+      {
+        "type": "dom",
+        "selector": "table",
+        "min": 1,
+        "label": "包含 <table>"
+      },
+      {
+        "type": "dom",
+        "selector": "table tr",
+        "min": 1,
+        "label": "表格中包含 <tr> 行"
+      },
+      {
+        "type": "dom",
+        "selector": "table th",
+        "min": 1,
+        "label": "表格中包含 <th> 表头"
+      },
+      {
+        "type": "dom",
+        "selector": "form",
+        "min": 1,
+        "label": "包含 <form> 表单"
+      },
+      {
+        "type": "dom",
+        "selector": "form input[type=\"password\"]",
+        "min": 1,
+        "label": "表单内有 type=\"password\" 密码框"
+      },
+      {
+        "type": "dom",
+        "selector": "form input[type=\"text\"], form input:not([type])",
+        "min": 1,
+        "label": "表单内有文本输入框"
+      },
+      {
+        "type": "dom",
+        "selector": "form button",
+        "min": 1,
+        "label": "表单内有 <button> 提交按钮"
+      }
+    ],
+    "hints": [
+      "在 <form> 里再加一行 <input type=\"password\" placeholder=\"密码\">。",
+      "按钮写成 <button type=\"submit\">提交</button>，放在 </form> 前面。"
+    ],
+    "answer": "<h2>课程报名</h2>\n<table>\n  <tr><th>姓名</th><th>班级</th></tr>\n  <tr><td>小明</td><td>一班</td></tr>\n</table>\n<form>\n  <input type=\"text\" placeholder=\"姓名\">\n  <input type=\"password\" placeholder=\"密码\">\n  <button type=\"submit\">提交</button>\n</form>\n"
+  },
+  "html-4": {
+    "title": "类选择器与 id 选择器",
+    "prompt": "在 <style> 中使用类选择器 .card 和 id 选择器 #title 写样式：让 .card 设置背景色（background），让 #title 设置文字颜色（color）。\nHTML 中已有一个 id=\"title\" 的标题和一个 class=\"card\" 的容器。",
+    "starter": "<style>\n  /* 在这里写 .card 和 #title 的样式 */\n</style>\n\n<h2 id=\"title\">标题</h2>\n<div class=\"card\">一张卡片</div>\n",
+    "tests": [
+      {
+        "type": "dom",
+        "selector": ".card",
+        "min": 1,
+        "label": "HTML 中使用了 class=\"card\""
+      },
+      {
+        "type": "dom",
+        "selector": "#title",
+        "exact": 1,
+        "label": "HTML 中使用了唯一的 id=\"title\""
+      },
+      {
+        "type": "rule",
+        "selector": ".card",
+        "prop": "background",
+        "label": ".card 选择器中设置了 background / background-color"
+      },
+      {
+        "type": "computed",
+        "selector": ".card",
+        "prop": "backgroundColor",
+        "not": "rgba(0, 0, 0, 0)",
+        "label": ".card 实际计算出的背景色不是透明"
+      },
+      {
+        "type": "rule",
+        "selector": "#title",
+        "prop": "color",
+        "label": "#title 选择器中设置了 color"
+      },
+      {
+        "type": "computed",
+        "selector": "#title",
+        "prop": "color",
+        "not": "rgb(0, 0, 0)",
+        "label": "#title 实际文字颜色已生效"
+      }
+    ],
+    "hints": [
+      "类选择器以点开头：.card { ... }；id 选择器以 # 开头：#title { ... }。",
+      ".card 里写 background: #eef7f3;，#title 里写 color: #0d9f74;。"
+    ],
+    "answer": "<style>\n  .card {\n    background: #eef7f3;\n    border-radius: 12px;\n    padding: 16px;\n  }\n  #title {\n    color: #0d9f74;\n  }\n</style>\n\n<h2 id=\"title\">标题</h2>\n<div class=\"card\">一张卡片</div>\n"
+  },
+  "html-5": {
+    "title": "Flex 横向导航条",
+    "prompt": "用 Flex 布局做一个横向排列的导航条：外层容器 .nav 的 display 要是 flex，并给它设置 padding、margin、border-radius；里面至少放 3 个 class=\"item\" 的子元素。",
+    "starter": "<style>\n  .nav {\n    /* 使用 display: flex 让子元素横向排列 */\n    background: #0d9f74;\n    color: #fff;\n  }\n  .item {\n    padding: 8px 14px;\n  }\n</style>\n\n<div class=\"nav\">\n  <div class=\"item\">首页</div>\n  <div class=\"item\">课程</div>\n</div>\n",
+    "tests": [
+      {
+        "type": "computed",
+        "selector": ".nav",
+        "prop": "display",
+        "expect": "flex",
+        "label": ".nav 的计算样式 display 为 flex"
+      },
+      {
+        "type": "computed",
+        "selector": ".nav",
+        "prop": "paddingTop",
+        "not": "0px",
+        "label": ".nav 设置了 padding"
+      },
+      {
+        "type": "computed",
+        "selector": ".nav",
+        "prop": "marginTop",
+        "not": "0px",
+        "label": ".nav 设置了 margin"
+      },
+      {
+        "type": "computed",
+        "selector": ".nav",
+        "prop": "borderRadius",
+        "not": "0px",
+        "label": ".nav 设置了 border-radius"
+      },
+      {
+        "type": "dom",
+        "selector": ".nav > .item",
+        "min": 3,
+        "label": ".nav 的直接子元素至少有 3 个 .item"
+      },
+      {
+        "type": "computed",
+        "selector": ".nav",
+        "prop": "flexDirection",
+        "expect": "row",
+        "label": ".item 在 .nav 内横向排列（flex-direction: row）"
+      }
+    ],
+    "hints": [
+      "在 .nav 里加上 display: flex;，再补上 padding、margin、border-radius 三个属性。",
+      "复制一行 <div class=\"item\">…</div> 放到 .nav 里，让它一共有 3 个 .item。"
+    ],
+    "answer": "<style>\n  .nav {\n    display: flex;\n    gap: 8px;\n    padding: 10px 14px;\n    margin: 16px;\n    border-radius: 12px;\n    background: #0d9f74;\n    color: #fff;\n  }\n  .item {\n    padding: 6px 12px;\n  }\n</style>\n\n<div class=\"nav\">\n  <div class=\"item\">首页</div>\n  <div class=\"item\">课程</div>\n  <div class=\"item\">练习场</div>\n</div>\n"
+  },
+  "html-6": {
+    "title": "过渡、动画与响应式",
+    "prompt": "给按钮加悬停过渡效果，给小圆点加一个跳动动画，并用 @media 在小屏幕（max-width: 600px）下改变页面背景色。\n需要用到 transition、@keyframes、animation 和 @media。",
+    "starter": "<style>\n  .btn {\n    background: #0d9f74;\n    color: #fff;\n    padding: 8px 16px;\n    border-radius: 8px;\n  }\n  /* 给 .btn 加 transition 和 :hover，并写一个跳动动画给 .dot */\n</style>\n\n<button class=\"btn\">点我</button>\n<div class=\"dot\"></div>\n",
+    "tests": [
+      {
+        "type": "computed",
+        "selector": ".btn",
+        "prop": "transitionDuration",
+        "not": "0s",
+        "label": ".btn 的计算样式包含过渡时长（transition）"
+      },
+      {
+        "type": "rule",
+        "selector": ".btn:hover",
+        "prop": "background",
+        "label": ".btn:hover 悬停规则设置了 background"
+      },
+      {
+        "type": "computed",
+        "selector": ".dot",
+        "prop": "animationName",
+        "not": "none",
+        "label": ".dot 实际应用了 animation 动画"
+      },
+      {
+        "type": "keyframes",
+        "label": "样式表里定义了 @keyframes 动画"
+      },
+      {
+        "type": "computed",
+        "selector": "body",
+        "prop": "backgroundColor",
+        "atWidth": 480,
+        "not": "rgba(0, 0, 0, 0)",
+        "label": "小屏幕（480px）下 body 背景色生效"
+      }
+    ],
+    "hints": [
+      "过渡：在 .btn 里写 transition: background .3s ease;，再用 .btn:hover 改背景色。",
+      "动画：先写 @keyframes bounce { 50% { transform: translateY(-14px); } }，再在 .dot 里写 animation: bounce 1s infinite;；响应式写成 @media (max-width: 600px) { body { background: #f1f5f9; } }。"
+    ],
+    "answer": "<style>\n  .btn {\n    background: #0d9f74;\n    color: #fff;\n    padding: 8px 16px;\n    border-radius: 8px;\n    transition: background .3s ease;\n  }\n  .btn:hover {\n    background: #3b82f6;\n  }\n  .dot {\n    width: 16px;\n    height: 16px;\n    margin-top: 18px;\n    border-radius: 50%;\n    background: #f59e0b;\n    animation: bounce 1s infinite;\n  }\n  @keyframes bounce {\n    0%, 100% { transform: translateY(0); }\n    50% { transform: translateY(-14px); }\n  }\n  @media (max-width: 600px) {\n    body { background: #f1f5f9; }\n  }\n</style>\n\n<button class=\"btn\">点我</button>\n<div class=\"dot\"></div>\n"
+  },
+  "html-7": {
+    "title": "综合实战：个人名片",
+    "prompt": "完成一张个人名片页面，要求：\n1. 一个 class=\"card\" 的卡片容器，里面有 <h1> 姓名和 <p> 简介\n2. 名片里有一个 <a href=\"...\"> 链接\n3. <style> 里给卡片设置 border-radius 和 box-shadow，并给卡片加 :hover 悬停效果",
+    "starter": "<style>\n  .card {\n    padding: 24px;\n    background: #fff;\n  }\n</style>\n\n<div class=\"card\">\n  <h1>你的名字</h1>\n</div>\n",
+    "tests": [
+      {
+        "type": "dom",
+        "selector": ".card",
+        "min": 1,
+        "label": "包含 class=\"card\" 的卡片容器"
+      },
+      {
+        "type": "dom",
+        "selector": ".card h1",
+        "min": 1,
+        "nonEmptyText": true,
+        "label": "卡片内有带文字的 <h1> 姓名"
+      },
+      {
+        "type": "dom",
+        "selector": ".card p",
+        "min": 1,
+        "label": "卡片内有 <p> 简介"
+      },
+      {
+        "type": "dom",
+        "selector": ".card a[href]",
+        "min": 1,
+        "attr": "href",
+        "nonEmptyAttr": true,
+        "label": "卡片内有带 href 的 <a> 链接"
+      },
+      {
+        "type": "computed",
+        "selector": ".card",
+        "prop": "borderRadius",
+        "not": "0px",
+        "label": ".card 的计算样式设置了 border-radius"
+      },
+      {
+        "type": "computed",
+        "selector": ".card",
+        "prop": "boxShadow",
+        "not": "none",
+        "label": ".card 的计算样式设置了 box-shadow"
+      },
+      {
+        "type": "rule",
+        "selector": ".card:hover",
+        "prop": "transform",
+        "label": ".card:hover 悬停规则设置了 transform"
+      }
+    ],
+    "hints": [
+      "在 .card 里补上 <p>个人简介</p> 和一个 <a href=\"...\">链接</a>。",
+      "在 .card 样式里加 border-radius: 16px; box-shadow: 0 12px 30px rgba(15,23,42,.12);，再写 .card:hover { transform: translateY(-4px); }。"
+    ],
+    "answer": "<style>\n  body {\n    background: #eef2f7;\n    font-family: system-ui, sans-serif;\n    display: flex;\n    justify-content: center;\n    padding: 40px 16px;\n  }\n  .card {\n    background: #fff;\n    padding: 28px;\n    border-radius: 16px;\n    box-shadow: 0 12px 30px rgba(15, 23, 42, .12);\n    transition: transform .25s ease;\n  }\n  .card:hover {\n    transform: translateY(-4px);\n  }\n  h1 { margin: 0 0 8px; color: #0d9f74; }\n  p { color: #475569; line-height: 1.7; }\n  a { color: #3b82f6; }\n</style>\n\n<div class=\"card\">\n  <h1>小明</h1>\n  <p>热爱编程的大一学生，正在学习 HTML 和 CSS。</p>\n  <a href=\"https://www.runoob.com/\">我的学习主页</a>\n</div>\n"
+  },
+  "python-8": {
+    "title": "Rectangle 类",
+    "prompt": "定义 Rectangle 类：构造方法接收宽 w 和高 h 并保存为属性，另提供 area() 返回面积、perimeter() 返回周长。\n读入两行整数 w、h，创建对象后分别输出面积和周长。",
+    "starter": "w = int(input())\nh = int(input())\n\n# 请在下面定义 Rectangle 类，并创建对象输出面积和周长\n",
+    "tests": [
+      {
+        "stdin": "3\n4\n",
+        "expected": "12\n14\n"
+      },
+      {
+        "stdin": "5\n5\n",
+        "expected": "25\n20\n"
+      }
+    ],
+    "hints": [
+      "用 class Rectangle: 定义类，在 __init__(self, w, h) 里保存 self.w 和 self.h。",
+      "面积是 self.w * self.h，周长是 2 * (self.w + self.h)；最后 print(r.area()) 和 print(r.perimeter())。"
+    ],
+    "answer": "class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\n    def perimeter(self):\n        return 2 * (self.w + self.h)\n\nw = int(input())\nh = int(input())\nr = Rectangle(w, h)\nprint(r.area())\nprint(r.perimeter())\n"
+  },
+  "python-9": {
+    "title": "安全除法",
+    "prompt": "读入两行整数 a 和 b，输出 a ÷ b 的结果（保留 2 位小数）。\n如果 b 为 0，不要崩溃，输出：不能除以 0\n\n提示：用 try / except ZeroDivisionError 处理。",
+    "starter": "a = int(input())\nb = int(input())\n# 用 try / except 完成安全除法\n",
+    "tests": [
+      {
+        "stdin": "10\n2\n",
+        "expected": "5.00\n"
+      },
+      {
+        "stdin": "7\n0\n",
+        "expected": "不能除以 0\n"
+      },
+      {
+        "stdin": "1\n4\n",
+        "expected": "0.25\n"
+      },
+      {
+        "stdin": "0\n5\n",
+        "expected": "0.00\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "把 print(f\"{a / b:.2f}\") 放进 try 块里。",
+      "捕获到 ZeroDivisionError 时，在 except 里 print(\"不能除以 0\")。"
+    ],
+    "answer": "a = int(input())\nb = int(input())\ntry:\n    print(f\"{a / b:.2f}\")\nexcept ZeroDivisionError:\n    print(\"不能除以 0\")\n"
+  },
+  "python-10": {
+    "title": "写入并读出名单",
+    "prompt": "读入整数 n，再读入 n 行姓名。\n用 open(\"names.txt\", \"w\") 把姓名逐行写入文件（每个名字占一行）；\n再用读模式打开，按「序号: 姓名」的格式输出每一行（序号从 1 开始，去掉换行）。\n\n例如输入：\n2\n小明\n小红\n输出：\n1: 小明\n2: 小红",
+    "starter": "n = int(input())\n# 先把 n 个名字写入 names.txt，再读出来按格式输出\n",
+    "tests": [
+      {
+        "stdin": "2\n小明\n小红\n",
+        "expected": "1: 小明\n2: 小红\n"
+      },
+      {
+        "stdin": "3\nA\nB\nC\n",
+        "expected": "1: A\n2: B\n3: C\n"
+      }
+    ],
+    "hints": [
+      "写文件时 for i in range(n): f.write(input() + \"\\n\")。",
+      "读文件时可以用 for line in f，再用 line.strip() 去掉换行，序号变量从 1 开始每次加 1。"
+    ],
+    "answer": "n = int(input())\nwith open(\"names.txt\", \"w\") as f:\n    for i in range(n):\n        f.write(input() + \"\\n\")\n\nwith open(\"names.txt\", \"r\") as f:\n    idx = 1\n    for line in f:\n        print(f\"{idx}: {line.strip()}\")\n        idx += 1\n"
+  },
+  "python-11": {
+    "title": "圆的面积与周长",
+    "prompt": "读入一个整数半径 r，使用 math.pi 计算圆的面积和周长，分别保留 2 位小数并分两行输出。\n\n面积公式：πr²　周长公式：2πr",
+    "starter": "import math\nr = int(input())\n# 用 math.pi 计算面积和周长并输出\n",
+    "tests": [
+      {
+        "stdin": "3\n",
+        "expected": "28.27\n18.85\n"
+      },
+      {
+        "stdin": "1\n",
+        "expected": "3.14\n6.28\n"
+      }
+    ],
+    "hints": [
+      "面积是 math.pi * r * r，周长是 2 * math.pi * r。",
+      "保留两位小数可以用 f\"{值:.2f}\"。"
+    ],
+    "answer": "import math\nr = int(input())\nprint(f\"{math.pi * r * r:.2f}\")\nprint(f\"{2 * math.pi * r:.2f}\")\n"
+  },
+  "python-12": {
+    "title": "二分查找",
+    "prompt": "读入整数 n，接着 n 行升序排列的整数，最后一行是目标值 target。\n用二分查找输出 target 在数组中的下标（从 0 开始）；如果不存在，输出 -1。",
+    "starter": "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\ntarget = int(input())\n\n# 用二分查找寻找 target 的下标并输出\n",
+    "tests": [
+      {
+        "stdin": "5\n1\n3\n5\n7\n9\n5\n",
+        "expected": "2\n"
+      },
+      {
+        "stdin": "5\n1\n3\n5\n7\n9\n4\n",
+        "expected": "-1\n"
+      },
+      {
+        "stdin": "1\n8\n8\n",
+        "expected": "0\n"
+      }
+    ],
+    "hints": [
+      "用 left = 0，right = n - 1，循环条件是 left <= right。",
+      "每次取 mid = (left + right) // 2：相等就记录答案并 break；arr[mid] < target 时 left = mid + 1；否则 right = mid - 1。"
+    ],
+    "answer": "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\ntarget = int(input())\n\nleft, right = 0, n - 1\nans = -1\nwhile left <= right:\n    mid = (left + right) // 2\n    if arr[mid] == target:\n        ans = mid\n        break\n    elif arr[mid] < target:\n        left = mid + 1\n    else:\n        right = mid - 1\nprint(ans)\n"
+  },
+  "c-8": {
+    "title": "用指针交换两个数",
+    "prompt": "读入两个整数 a 和 b，编写函数 swap(int *x, int *y) 用指针交换它们的值，输出交换后的 a 和 b（空格分隔）。\n\n例如输入：3 8\n输出：8 3",
+    "starter": "#include <stdio.h>\n\n// 请在下面完成 swap 函数\nvoid swap(int *x, int *y) {\n}\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3 8\n",
+        "expected": "8 3\n"
+      },
+      {
+        "stdin": "-1 5\n",
+        "expected": "5 -1\n"
+      },
+      {
+        "stdin": "4 4\n",
+        "expected": "4 4\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "swap 收到的是两个地址 x、y，用 *x 和 *y 才能读写原来的变量。",
+      "先 int t = *x; 再 *x = *y; 最后 *y = t;。"
+    ],
+    "answer": "#include <stdio.h>\n\nvoid swap(int *x, int *y) {\n    int t = *x;\n    *x = *y;\n    *y = t;\n}\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n"
+  },
+  "c-9": {
+    "title": "最高分与平均分",
+    "prompt": "读入整数 n（学生人数），接着读入 n 组「姓名 分数」（姓名不含空格）。\n用 struct Student 保存每位学生，输出最高分学生的姓名，再输出平均分（保留两位小数）。\n\n例如输入：\n2\n小明 90\n小红 95\n输出：\n小红\n92.50",
+    "starter": "#include <stdio.h>\n\nstruct Student {\n    char name[30];\n    int score;\n};\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    struct Student cls[30];\n    // 读入数据并输出最高分姓名和平均分\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "2\n小明 90\n小红 95\n",
+        "expected": "小红\n92.50\n"
+      },
+      {
+        "stdin": "3\nA 80\nB 70\nC 90\n",
+        "expected": "C\n80.00\n"
+      }
+    ],
+    "hints": [
+      "用循环 scanf(\"%s %d\", cls[i].name, &cls[i].score) 读入第 i 个学生。",
+      "记录 best 下标，遍历时如果 cls[i].score 更大就更新 best；平均分用 sum * 1.0 / n 避免整数除法。"
+    ],
+    "answer": "#include <stdio.h>\n\nstruct Student {\n    char name[30];\n    int score;\n};\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    struct Student cls[30];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%s %d\", cls[i].name, &cls[i].score);\n    }\n    int best = 0, sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum += cls[i].score;\n        if (cls[i].score > cls[best].score) best = i;\n    }\n    printf(\"%s\\n%.2f\\n\", cls[best].name, sum * 1.0 / n);\n    return 0;\n}\n"
+  },
+  "c-10": {
+    "title": "动态数组求和与最大值",
+    "prompt": "读入整数 n，再读入 n 个整数。\n用 malloc 申请长度为 n 的 int 数组存放这些数，输出它们的总和与最大值（空格分隔），最后 free 释放内存。\n\n例如输入：\n5\n1 2 3 4 5\n输出：15 5",
+    "starter": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // 用 malloc 申请数组，读入 n 个数并输出总和与最大值\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5\n1 2 3 4 5\n",
+        "expected": "15 5\n"
+      },
+      {
+        "stdin": "3\n-2 7 0\n",
+        "expected": "5 7\n"
+      }
+    ],
+    "hints": [
+      "申请数组：int *arr = malloc(n * sizeof(int));",
+      "读入时同时累加 sum，并用 max 记录最大值（初始化为 arr[0] 或第一个读入的数）；最后别忘了 free(arr)。"
+    ],
+    "answer": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int *arr = malloc(n * sizeof(int));\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &arr[i]);\n        sum += arr[i];\n    }\n    int mx = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] > mx) mx = arr[i];\n    }\n    printf(\"%d %d\\n\", sum, mx);\n    free(arr);\n    return 0;\n}\n"
+  },
+  "c-11": {
+    "title": "头插法建链表",
+    "prompt": "读入整数 n，再读入 n 个整数。\n用头插法建立不带头结点的单链表（每次把新结点插到表头），然后从头遍历链表：第一行输出所有结点的值（空格分隔），第二行输出结点个数。\n\n例如输入：\n4\n1 2 3 4\n输出：\n4 3 2 1\n4",
+    "starter": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *next;\n};\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    struct Node *head = NULL;\n    // 读入 n 个整数，用头插法建立链表，再遍历输出\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "4\n1 2 3 4\n",
+        "expected": "4 3 2 1\n4\n"
+      },
+      {
+        "stdin": "3\n10 20 30\n",
+        "expected": "30 20 10\n3\n"
+      },
+      {
+        "stdin": "1\n99\n",
+        "expected": "99\n1\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "每读入一个数 x，就 malloc 一个新结点 node，设置 node->data = x; node->next = head; head = node;。",
+      "遍历时用 cur = head，while (cur != NULL) 输出 cur->data 并 cur = cur->next；计数变量每次加 1。"
+    ],
+    "answer": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *next;\n};\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    struct Node *head = NULL;\n    for (int i = 0; i < n; i++) {\n        int x;\n        scanf(\"%d\", &x);\n        struct Node *node = malloc(sizeof(struct Node));\n        node->data = x;\n        node->next = head;\n        head = node;\n    }\n\n    int count = 0;\n    struct Node *cur = head;\n    while (cur != NULL) {\n        if (count > 0) printf(\" \");\n        printf(\"%d\", cur->data);\n        count++;\n        cur = cur->next;\n    }\n    printf(\"\\n%d\\n\", count);\n    return 0;\n}\n"
+  },
+  "c-12": {
+    "title": "文件单词统计",
+    "prompt": "读入整数 n，再读入 n 个不含空格的单词。\n先用 fopen(\"words.txt\", \"w\") 把每个单词逐行写入文件（每个单词后加换行符），关闭文件；\n再以只读模式重新打开，用 fgets 逐行读出，统计行数和不含换行符的字符总数，输出「行数 字符数」。\n\n例如输入：\n3\nab\ncde\nf\n输出：3 6",
+    "starter": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // 先写入 words.txt，再读出来统计行数和字符数\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3\nab\ncde\nf\n",
+        "expected": "3 6\n"
+      },
+      {
+        "stdin": "2\nhello\nworld\n",
+        "expected": "2 10\n"
+      }
+    ],
+    "hints": [
+      "写文件：循环读入单词 w，用 fprintf(fp, \"%s\\n\", w) 写入，然后 fclose(fp)。",
+      "读文件：while (fgets(buf, 100, fp) != NULL) 每读到一行 lines++；用 strlen(buf) 求长度，若末尾是换行符就减 1，再累加到 chars。"
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n\n    FILE *fp = fopen(\"words.txt\", \"w\");\n    for (int i = 0; i < n; i++) {\n        char w[50];\n        scanf(\"%s\", w);\n        fprintf(fp, \"%s\\n\", w);\n    }\n    fclose(fp);\n\n    fp = fopen(\"words.txt\", \"r\");\n    char buf[100];\n    int lines = 0, chars = 0;\n    while (fgets(buf, 100, fp) != NULL) {\n        lines++;\n        int len = strlen(buf);\n        if (len > 0 && buf[len - 1] == '\\n') len--;\n        chars += len;\n    }\n    fclose(fp);\n    printf(\"%d %d\\n\", lines, chars);\n    return 0;\n}\n"
+  },
+  "cpp-7": {
+    "title": "用引用交换两个数",
+    "prompt": "读入两个整数 a 和 b，编写函数 swap(int &x, int &y) 使用引用交换它们的值，输出交换后的 a 和 b（空格分隔）。\n\n例如输入：3 8\n输出：8 3",
+    "starter": "#include <iostream>\nusing namespace std;\n\n// 请在下面完成使用引用的 swap 函数\nvoid swap(int &x, int &y) {\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    swap(a, b);\n    cout << a << \" \" << b << endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3 8\n",
+        "expected": "8 3\n"
+      },
+      {
+        "stdin": "10 20\n",
+        "expected": "20 10\n"
+      }
+    ],
+    "hints": [
+      "引用参数 x、y 就是实参的别名，直接交换 x 和 y 即可，不需要写 * 或 &。",
+      "int t = x; x = y; y = t;"
+    ],
+    "answer": "#include <iostream>\nusing namespace std;\n\nvoid swap(int &x, int &y) {\n    int t = x;\n    x = y;\n    y = t;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    swap(a, b);\n    cout << a << \" \" << b << endl;\n    return 0;\n}\n"
+  },
+  "cpp-8": {
+    "title": "Rectangle 类",
+    "prompt": "定义一个 Rectangle 类：public 成员 w、h；构造函数 Rectangle(int width, int height) 保存宽高；成员函数 area() 返回面积，perimeter() 返回周长。\n读入两个整数 w、h，创建对象后分两行输出面积和周长。\n\n例如输入：3 4\n输出：\n12\n14",
+    "starter": "#include <iostream>\nusing namespace std;\n\n// 请在下面定义 Rectangle 类\n\nint main() {\n    int w, h;\n    cin >> w >> h;\n    // 创建 Rectangle 对象并输出面积和周长\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3 4\n",
+        "expected": "12\n14\n"
+      },
+      {
+        "stdin": "5 5\n",
+        "expected": "25\n20\n"
+      }
+    ],
+    "hints": [
+      "类里写 public: 然后定义 int w, h; 以及构造函数 Rectangle(int width, int height)。",
+      "int area() { return w * h; }，int perimeter() { return 2 * (w + h); }。"
+    ],
+    "answer": "#include <iostream>\nusing namespace std;\n\nclass Rectangle {\npublic:\n    int w, h;\n    Rectangle(int width, int height) {\n        w = width;\n        h = height;\n    }\n    int area() {\n        return w * h;\n    }\n    int perimeter() {\n        return 2 * (w + h);\n    }\n};\n\nint main() {\n    int w, h;\n    cin >> w >> h;\n    Rectangle r(w, h);\n    cout << r.area() << endl;\n    cout << r.perimeter() << endl;\n    return 0;\n}\n"
+  },
+  "cpp-9": {
+    "title": "map 统计单词次数",
+    "prompt": "读入整数 n，再读入 n 个单词，最后读入一个目标单词 target。\n用 map<string, int> 统计每个单词出现的次数，输出 target 出现的次数。\n\n例如输入：\n5\napple banana apple pear apple\napple\n输出：3",
+    "starter": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // 用 map 统计每个单词出现次数\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5\napple banana apple pear apple\napple\n",
+        "expected": "3\n"
+      },
+      {
+        "stdin": "3\ncat dog cat\nbird\n",
+        "expected": "0\n"
+      },
+      {
+        "stdin": "4\nx y x x\nx\n",
+        "expected": "3\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "定义 map<string, int> freq; 循环读入单词 w 后写 freq[w]++;。",
+      "最后读入 target，输出 freq[target] 即可（没有出现过的键默认值是 0）。"
+    ],
+    "answer": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    map<string, int> freq;\n    for (int i = 0; i < n; i++) {\n        string w;\n        cin >> w;\n        freq[w]++;\n    }\n    string target;\n    cin >> target;\n    cout << freq[target] << endl;\n    return 0;\n}\n"
+  },
+  "java-7": {
+    "title": "图形面积（多态）",
+    "prompt": "定义父类 Shape，包含方法 int area() 返回 0；\n定义 Circle 继承 Shape，构造方法接收整数半径 r，area() 返回 3 * r * r；\n定义 Rectangle 继承 Shape，构造方法接收整数宽 w 和高 h，area() 返回 w * h。\n主方法读入三个整数 r、w、h，创建 Circle 和 Rectangle 对象，分两行输出它们的面积。\n\n例如输入：2 3 4\n输出：\n12\n12",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int r = sc.nextInt();\n        int w = sc.nextInt();\n        int h = sc.nextInt();\n        // 创建 Circle 和 Rectangle 对象，输出面积\n    }\n}\n\n// 请在下面定义 Shape、Circle、Rectangle 类\n",
+    "tests": [
+      {
+        "stdin": "2 3 4\n",
+        "expected": "12\n12\n"
+      },
+      {
+        "stdin": "1 5 6\n",
+        "expected": "3\n30\n"
+      }
+    ],
+    "hints": [
+      "Shape 类里写 int area() { return 0; }；子类用 extends Shape 继承并重写 area()。",
+      "Circle 保存 this.r = r，area() 返回 3 * r * r；Rectangle 保存 w、h，area() 返回 w * h。"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int r = sc.nextInt();\n        int w = sc.nextInt();\n        int h = sc.nextInt();\n        Shape a = new Circle(r);\n        Shape b = new Rectangle(w, h);\n        System.out.println(a.area());\n        System.out.println(b.area());\n    }\n}\n\nclass Shape {\n    int area() { return 0; }\n}\n\nclass Circle extends Shape {\n    int r;\n    Circle(int r) { this.r = r; }\n    @Override\n    int area() { return 3 * r * r; }\n}\n\nclass Rectangle extends Shape {\n    int w, h;\n    Rectangle(int w, int h) { this.w = w; this.h = h; }\n    @Override\n    int area() { return w * h; }\n}\n"
+  },
+  "java-8": {
+    "title": "单词频次统计（LinkedHashMap）",
+    "prompt": "读入整数 n，再读入 n 个单词（空格或换行分隔）。\n用 LinkedHashMap<String, Integer> 统计每个单词出现的次数，按单词第一次出现的顺序，每行输出「单词:次数」。\n\n注意：真实 Java 的 HashMap 不保证遍历顺序，所以这里必须用 LinkedHashMap（或额外用 ArrayList 记录顺序）。\n\n例如输入：\n5\napple banana apple pear apple\n输出：\napple:3\nbanana:1\npear:1",
+    "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // 用 LinkedHashMap 统计每个单词出现次数，保持首次出现顺序\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "5\napple banana apple pear apple\n",
+        "expected": "apple:3\nbanana:1\npear:1\n"
+      },
+      {
+        "stdin": "3\ncat dog cat\n",
+        "expected": "cat:2\ndog:1\n"
+      },
+      {
+        "stdin": "6\nzebra apple zebra mango apple zebra\n",
+        "expected": "zebra:3\napple:2\nmango:1\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "用 LinkedHashMap<String, Integer> map = new LinkedHashMap<>(); 循环读入 n 个单词。",
+      "若 map.containsKey(w) 则 map.put(w, map.get(w) + 1)，否则 map.put(w, 1)。",
+      "输出时 for (String w : map.keySet()) 遍历，打印 w + \":\" + map.get(w)；keySet() 会按插入顺序返回。"
+    ],
+    "answer": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();\n        for (int i = 0; i < n; i++) {\n            String w = sc.next();\n            if (map.containsKey(w)) {\n                map.put(w, map.get(w) + 1);\n            } else {\n                map.put(w, 1);\n            }\n        }\n        for (String w : map.keySet()) {\n            System.out.println(w + \":\" + map.get(w));\n        }\n    }\n}\n"
+  },
+  "java-9": {
+    "title": "安全解析整数",
+    "prompt": "读入整数 n，再读入 n 个不含空格的字符串。\n对每个字符串尝试用 Integer.parseInt 转成整数：\n- 成功：输出「OK: 数值」\n- 失败：捕获 NumberFormatException，输出「错误: 非数字」\n最后输出「成功 k 个」。\n\n例如输入：\n3\n12\nabc\n-5\n输出：\nOK: 12\n错误: 非数字\nOK: -5\n成功 2 个",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // 循环读入字符串并尝试转换，统计成功个数\n    }\n}\n",
+    "tests": [
+      {
+        "stdin": "3\n12\nabc\n-5\n",
+        "expected": "OK: 12\n错误: 非数字\nOK: -5\n成功 2 个\n"
+      },
+      {
+        "stdin": "2\nx\n0\n",
+        "expected": "错误: 非数字\nOK: 0\n成功 1 个\n"
+      },
+      {
+        "stdin": "1\nabc\n",
+        "expected": "错误: 非数字\n成功 0 个\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "循环里用 String s = sc.next(); 读入一个字符串，在 try 中执行 int v = Integer.parseInt(s);。",
+      "catch (NumberFormatException e) 中输出错误信息；成功时把计数器加 1，循环结束后输出成功个数。"
+    ],
+    "answer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int ok = 0;\n        for (int i = 0; i < n; i++) {\n            String s = sc.next();\n            try {\n                int v = Integer.parseInt(s);\n                System.out.println(\"OK: \" + v);\n                ok++;\n            } catch (NumberFormatException e) {\n                System.out.println(\"错误: 非数字\");\n            }\n        }\n        System.out.println(\"成功 \" + ok + \" 个\");\n    }\n}\n"
+  },
+  "dsa-1": {
+    "title": "原地反转数组",
+    "prompt": "读入整数 n，接着读入 n 行整数存入数组。\n使用双指针原地反转数组（不能用切片 [::-1] 偷懒），然后在一行内输出反转后的所有数字，数字之间用一个空格分隔。\n\n例如输入：\n5\n1\n2\n3\n4\n5\n输出：5 4 3 2 1",
+    "starter": "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\n\n# 用双指针原地反转 arr，然后输出\n",
+    "tests": [
+      {
+        "stdin": "5\n1\n2\n3\n4\n5\n",
+        "expected": "5 4 3 2 1\n"
+      },
+      {
+        "stdin": "3\n10\n20\n30\n",
+        "expected": "30 20 10\n"
+      }
+    ],
+    "hints": [
+      "定义 left = 0，right = n - 1，当 left < right 时交换 arr[left] 和 arr[right]。",
+      "每次交换后 left += 1，right -= 1；输出时可以循环拼接字符串，再 print。"
+    ],
+    "answer": "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\n\nleft, right = 0, n - 1\nwhile left < right:\n    arr[left], arr[right] = arr[right], arr[left]\n    left += 1\n    right -= 1\n\nres = \"\"\nfor i in range(n):\n    if i > 0:\n        res += \" \"\n    res += str(arr[i])\nprint(res)\n"
+  },
+  "dsa-2": {
+    "title": "头插法链表",
+    "prompt": "读入整数 n，再读入 n 行整数。\n定义 Node 类，用头插法（每个新结点插到表头）建立单链表。\n第一行输出链表从头到尾的值（空格分隔），第二行输出结点个数。\n\n例如输入：\n4\n1\n2\n3\n4\n输出：\n4 3 2 1\n4",
+    "starter": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\nn = int(input())\nhead = None\n# 读入 n 个数并用头插法建表，再遍历输出\n",
+    "tests": [
+      {
+        "stdin": "4\n1\n2\n3\n4\n",
+        "expected": "4 3 2 1\n4\n"
+      },
+      {
+        "stdin": "3\n7\n8\n9\n",
+        "expected": "9 8 7\n3\n"
+      }
+    ],
+    "hints": [
+      "每次读入 x，创建 node = Node(x)，然后 node.next = head; head = node;。",
+      "遍历用 cur = head，while cur is not None: 输出 cur.value 并计数，cur = cur.next。"
+    ],
+    "answer": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\nn = int(input())\nhead = None\nfor i in range(n):\n    x = int(input())\n    node = Node(x)\n    node.next = head\n    head = node\n\ncur = head\ncount = 0\nres = \"\"\nwhile cur is not None:\n    if count > 0:\n        res += \" \"\n    res += str(cur.value)\n    count += 1\n    cur = cur.next\nprint(res)\nprint(count)\n"
+  },
+  "dsa-3": {
+    "title": "有效的括号",
+    "prompt": "读入一行只包含 ()[]{} 的字符串 s。\n用栈判断括号是否有效：每个左括号都必须以正确的顺序和类型闭合。\n有效输出 YES，无效输出 NO。\n\n例如输入：([]{})\n输出：YES\n输入：([)]\n输出：NO",
+    "starter": "s = input()\n# 用栈判断括号是否匹配，输出 YES 或 NO\n",
+    "tests": [
+      {
+        "stdin": "([]{})\n",
+        "expected": "YES\n"
+      },
+      {
+        "stdin": "([)]\n",
+        "expected": "NO\n"
+      },
+      {
+        "stdin": "(((\n",
+        "expected": "NO\n"
+      },
+      {
+        "stdin": "(([]))\n",
+        "expected": "YES\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "遇到左括号就 stack.append(ch)；遇到右括号时，如果栈为空或栈顶不配对，直接判定 NO。",
+      "配对成功就 stack.pop()；全部扫描完后，栈为空才是 YES。"
+    ],
+    "answer": "s = input()\nstack = []\npairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\nok = True\nfor ch in s:\n    if ch in \"([{\":\n        stack.append(ch)\n    else:\n        if not stack or stack[-1] != pairs[ch]:\n            ok = False\n            break\n        stack.pop()\nif stack:\n    ok = False\nprint(\"YES\" if ok else \"NO\")\n"
+  },
+  "dsa-4": {
+    "title": "模拟队列操作",
+    "prompt": "读入整数 n，接着 n 行操作，每行是以下两种之一：\n- push x：把整数 x 入队\n- pop：出队并输出队头元素；如果队列为空，输出 EMPTY\n\n例如输入：\n5\npush 1\npush 2\npop\npop\npop\n输出：\n1\n2\nEMPTY",
+    "starter": "n = int(input())\nqueue = []\n# 依次处理 n 行操作\n",
+    "tests": [
+      {
+        "stdin": "5\npush 1\npush 2\npop\npop\npop\n",
+        "expected": "1\n2\nEMPTY\n"
+      },
+      {
+        "stdin": "4\npush 9\npop\npop\npush 3\n",
+        "expected": "9\nEMPTY\n"
+      }
+    ],
+    "hints": [
+      "用 parts = line.split() 拆分每行操作；如果 parts[0] == \"push\"，就把 int(parts[1]) 入队。",
+      "队列为空用 len(queue) == 0 判断；出队可以用 queue.pop(0)。"
+    ],
+    "answer": "n = int(input())\nqueue = []\nfor i in range(n):\n    line = input()\n    parts = line.split()\n    if parts[0] == \"push\":\n        queue.append(int(parts[1]))\n    else:\n        if len(queue) == 0:\n            print(\"EMPTY\")\n        else:\n            print(queue.pop(0))\n"
+  },
+  "dsa-5": {
+    "title": "排序并输出最大值",
+    "prompt": "读入整数 n，接着 n 行整数。\n用排序算法把它们按升序排列：第一行输出排序后的结果（空格分隔），第二行输出最大值。\n\n例如输入：\n5\n3\n1\n4\n1\n5\n输出：\n1 1 3 4 5\n5",
+    "starter": "n = int(input())\nnums = []\nfor i in range(n):\n    nums.append(int(input()))\n\n# 排序 nums，输出升序结果和最大值\n",
+    "tests": [
+      {
+        "stdin": "5\n3\n1\n4\n1\n5\n",
+        "expected": "1 1 3 4 5\n5\n"
+      },
+      {
+        "stdin": "3\n-1\n5\n2\n",
+        "expected": "-1 2 5\n5\n"
+      },
+      {
+        "stdin": "4\n5\n5\n-1\n5\n",
+        "expected": "-1 5 5 5\n5\n",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "可以用冒泡排序：两层循环，如果 nums[j] > nums[j + 1] 就交换。",
+      "排序后最大值就是 nums[n - 1]；输出时循环拼接字符串，元素间加空格。"
+    ],
+    "answer": "n = int(input())\nnums = []\nfor i in range(n):\n    nums.append(int(input()))\n\nfor i in range(n - 1):\n    for j in range(n - 1 - i):\n        if nums[j] > nums[j + 1]:\n            nums[j], nums[j + 1] = nums[j + 1], nums[j]\n\nres = \"\"\nfor i in range(n):\n    if i > 0:\n        res += \" \"\n    res += str(nums[i])\nprint(res)\nprint(nums[n - 1])\n"
+  },
+  "dsa-6": {
+    "title": "二分统计出现次数",
+    "prompt": "读入整数 n，接着 n 行升序排列的整数（可能有重复），最后一行是目标值 target。\n用二分查找统计 target 在数组中出现的次数（提示：分别找第一个 ≥ target 和第一个 > target 的位置，两者相减）。\n\n例如输入：\n6\n1\n2\n2\n2\n5\n7\n2\n输出：3",
+    "starter": "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\ntarget = int(input())\n\n# 用二分查找统计 target 出现次数并输出\n",
+    "tests": [
+      {
+        "stdin": "6\n1\n2\n2\n2\n5\n7\n2\n",
+        "expected": "3\n"
+      },
+      {
+        "stdin": "4\n1\n3\n5\n7\n4\n",
+        "expected": "0\n"
+      }
+    ],
+    "hints": [
+      "写函数 lower_bound(arr, target) 找第一个 ≥ target 的下标，做法是 mid 位置 < target 时 left = mid + 1，否则 right = mid。",
+      "再写函数 upper_bound(arr, target) 找第一个 > target 的下标（判断条件改为 arr[mid] <= target）。答案 = upper_bound - lower_bound。"
+    ],
+    "answer": "def lower_bound(arr, target):\n    left, right = 0, len(arr)\n    while left < right:\n        mid = (left + right) // 2\n        if arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid\n    return left\n\ndef upper_bound(arr, target):\n    left, right = 0, len(arr)\n    while left < right:\n        mid = (left + right) // 2\n        if arr[mid] <= target:\n            left = mid + 1\n        else:\n            right = mid\n    return left\n\nn = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\ntarget = int(input())\nprint(upper_bound(arr, target) - lower_bound(arr, target))\n"
+  },
+  "dsa-7": {
+    "title": "递归数组求和",
+    "prompt": "读入整数 n，接着 n 行整数存入数组 arr。\n编写递归函数 sum_list(arr, i)，返回从下标 i 到末尾所有元素的和（当 i == len(arr) 时返回 0），输出最终结果。\n\n例如输入：\n4\n1\n2\n3\n4\n输出：10",
+    "starter": "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\n\n# 请定义递归函数 sum_list(arr, i) 并输出 sum_list(arr, 0)\n",
+    "tests": [
+      {
+        "stdin": "4\n1\n2\n3\n4\n",
+        "expected": "10\n"
+      },
+      {
+        "stdin": "1\n99\n",
+        "expected": "99\n"
+      }
+    ],
+    "hints": [
+      "终止条件：if i == len(arr): return 0。",
+      "递推关系：return arr[i] + sum_list(arr, i + 1)。"
+    ],
+    "answer": "def sum_list(arr, i):\n    if i == len(arr):\n        return 0\n    return arr[i] + sum_list(arr, i + 1)\n\nn = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\nprint(sum_list(arr, 0))\n"
+  },
+  "js-7": {
+    "title": "修改 DOM 内容与样式",
+    "kind": "html",
+    "prompt": "补全页面里的脚本：把 #title 的文字改成「你好，DOM！」，给它加上 highlight 类，并向 #list 追加一个内容为「新成员」的 <li>。",
+    "starter": "<h1 id=\"title\">旧标题</h1>\n<ul id=\"list\"><li>第一项</li></ul>\n<p id=\"status\">等待更新</p>\n<style>\n  .highlight { color: #0d9f74; }\n</style>\n<script>\n  // 在这里写代码：修改 #title 文字并加 highlight 类，再向 #list 追加 <li>新成员</li>\n</script>",
+    "answer": "<h1 id=\"title\">你好，DOM！</h1>\n<ul id=\"list\"><li>第一项</li></ul>\n<p id=\"status\">更新完成</p>\n<style>\n  .highlight { color: #0d9f74; }\n</style>\n<script>\n  const title = document.getElementById('title');\n  title.textContent = '你好，DOM！';\n  title.classList.add('highlight');\n  const li = document.createElement('li');\n  li.textContent = '新成员';\n  document.getElementById('list').appendChild(li);\n  document.getElementById('status').textContent = '更新完成';\n</script>",
+    "tests": [
+      {
+        "type": "dom",
+        "selector": "#title",
+        "text": "你好，DOM！",
+        "label": "#title 的文字被修改"
+      },
+      {
+        "type": "dom",
+        "selector": "#title",
+        "hasClass": "highlight",
+        "label": "#title 加上了 highlight 类"
+      },
+      {
+        "type": "computed",
+        "selector": "#title",
+        "prop": "color",
+        "expect": "rgb(13, 159, 116)",
+        "label": "highlight 样式实际生效"
+      },
+      {
+        "type": "dom",
+        "selector": "#list > li",
+        "exact": 2,
+        "label": "#list 中现在有 2 个 li"
+      },
+      {
+        "type": "dom",
+        "selector": "#list > li",
+        "containsText": "新成员",
+        "label": "#list 包含新成员"
+      }
+    ],
+    "hints": [
+      "用 document.getElementById 或 querySelector 获取 #title 和 #list。",
+      "title.textContent = \"你好，DOM！\"; title.classList.add(\"highlight\"); 创建 li 后 appendChild 到列表。"
+    ],
+    "answerCodeNote": ""
+  },
+  "js-8": {
+    "title": "点击事件与输入交互",
+    "kind": "html",
+    "prompt": "实现一个打招呼交互：用户在 #name 输入名字后点击 #btn，把 #out 的文字更新为「你好，名字！」；如果输入为空，则显示「请输入名字」。",
+    "starter": "<input id=\"name\" placeholder=\"输入名字\">\n<button id=\"btn\">打招呼</button>\n<p id=\"out\">等待操作</p>\n<script>\n  // 给 #btn 绑定 click 事件，读取 #name 的 value 并更新 #out\n</script>",
+    "answer": "<input id=\"name\" placeholder=\"输入名字\">\n<button id=\"btn\">打招呼</button>\n<p id=\"out\">等待操作</p>\n<script>\n  const input = document.getElementById('name');\n  const out = document.getElementById('out');\n  document.getElementById('btn').addEventListener('click', function () {\n    const name = input.value.trim();\n    out.textContent = name ? '你好，' + name + '！' : '请输入名字';\n  });\n</script>",
+    "tests": [
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#name",
+            "value": "小明"
+          },
+          {
+            "action": "click",
+            "selector": "#btn"
+          }
+        ],
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#out",
+            "text": "你好，小明！"
+          }
+        ],
+        "label": "输入小明并点击后显示问候"
+      },
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#name",
+            "value": "   "
+          },
+          {
+            "action": "click",
+            "selector": "#btn"
+          }
+        ],
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#out",
+            "text": "请输入名字"
+          }
+        ],
+        "label": "空输入时提示请输入名字"
+      },
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#name",
+            "value": "CodeLab"
+          },
+          {
+            "action": "click",
+            "selector": "#btn"
+          }
+        ],
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#out",
+            "text": "你好，CodeLab！"
+          }
+        ],
+        "label": "隐藏测试：不同名字也能正确拼接",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "用 document.getElementById(\"btn\").addEventListener(\"click\", function () { ... })。",
+      "const name = input.value.trim(); out.textContent = name ? \"你好，\" + name + \"！\" : \"请输入名字\";"
+    ],
+    "answerCodeNote": ""
+  },
+  "js-9": {
+    "title": "用 localStorage 记住输入",
+    "kind": "html",
+    "prompt": "把 #note 里的文字保存到 localStorage 的 myNote 键：点击 #saveBtn 时保存，并把 #saved 更新为「已保存：内容」；页面打开时如果之前保存过，也要自动显示出来。",
+    "starter": "<input id=\"note\" placeholder=\"写点什么\">\n<button id=\"saveBtn\">保存</button>\n<p id=\"saved\">尚未保存</p>\n<script>\n  // 读取 localStorage.getItem('myNote')，点击按钮时保存并更新 #saved\n</script>",
+    "answer": "<input id=\"note\" placeholder=\"写点什么\">\n<button id=\"saveBtn\">保存</button>\n<p id=\"saved\">尚未保存</p>\n<script>\n  const input = document.getElementById('note');\n  const saved = document.getElementById('saved');\n  const old = localStorage.getItem('myNote');\n  if (old) { input.value = old; saved.textContent = '已保存：' + old; }\n  document.getElementById('saveBtn').addEventListener('click', function () {\n    const val = input.value.trim();\n    localStorage.setItem('myNote', val);\n    saved.textContent = '已保存：' + val;\n  });\n</script>",
+    "tests": [
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#note",
+            "value": "今天学 DOM"
+          },
+          {
+            "action": "click",
+            "selector": "#saveBtn"
+          }
+        ],
+        "checks": [
+          {
+            "type": "storage",
+            "key": "myNote",
+            "equals": "今天学 DOM",
+            "label": "localStorage 中保存了 myNote"
+          },
+          {
+            "type": "dom",
+            "selector": "#saved",
+            "text": "已保存：今天学 DOM"
+          }
+        ],
+        "label": "点击保存后写入本地存储并更新提示"
+      },
+      {
+        "type": "flow",
+        "seedStorage": {
+          "myNote": "恢复我"
+        },
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#saved",
+            "text": "已保存：恢复我"
+          }
+        ],
+        "label": "再次打开时自动恢复已保存内容"
+      },
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#note",
+            "value": "CodeLab"
+          },
+          {
+            "action": "click",
+            "selector": "#saveBtn"
+          }
+        ],
+        "checks": [
+          {
+            "type": "storage",
+            "key": "myNote",
+            "equals": "CodeLab"
+          }
+        ],
+        "label": "隐藏测试：新的内容会覆盖旧记录",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "页面加载时用 localStorage.getItem(\"myNote\") 读取旧值并设置输入框和提示。",
+      "点击时 localStorage.setItem(\"myNote\", input.value.trim()); saved.textContent = \"已保存：\" + value;"
+    ],
+    "answerCodeNote": ""
+  },
+  "js-10": {
+    "title": "用 fetch 读取数据并显示",
+    "kind": "html",
+    "prompt": "模拟接口 /api/user 会返回 {\"name\":\"小明\"}。请使用 fetch 请求它，解析 JSON 后把结果显示到 #result，格式为「用户：小明」。",
+    "starter": "<p id=\"result\">加载中...</p>\n<script>\n  // 用 fetch('/api/user') 获取数据并更新 #result\n</script>",
+    "answer": "<p id=\"result\">加载中...</p>\n<script>\n  fetch('/api/user')\n    .then(function (res) { return res.json(); })\n    .then(function (data) {\n      document.getElementById('result').textContent = '用户：' + data.name;\n    })\n    .catch(function (err) {\n      document.getElementById('result').textContent = '加载失败：' + err.message;\n    });\n</script>",
+    "tests": [
+      {
+        "type": "flow",
+        "wait": 300,
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#result",
+            "text": "用户：小明"
+          }
+        ],
+        "label": "fetch 完成后显示用户：小明"
+      },
+      {
+        "type": "dom",
+        "selector": "#result",
+        "text": "用户：小明",
+        "hidden": true,
+        "label": "隐藏测试：结果不使用默认占位文字"
+      }
+    ],
+    "hints": [
+      "fetch(\"/api/user\") 返回 Promise，先 await 或用 .then(res => res.json())。",
+      "拿到 data 后执行 document.getElementById(\"result\").textContent = \"用户：\" + data.name;"
+    ],
+    "answerCodeNote": ""
+  },
+  "js-11": {
+    "title": "综合项目：待办清单",
+    "kind": "html",
+    "prompt": "补全待办清单：在 #todoInput 输入内容后点击 #addBtn（或提交表单）添加一条 <li>，每条包含 .todo-text 文字和 .del 删除按钮；点击 .todo-text 切换父级 li 的 done 类，点击 .del 删除该项；把待办数组（[{text, done}]）以 JSON 形式保存到 localStorage 的 codelab_todos 键。",
+    "starter": "<style>\n  li { padding: 6px; }\n  li.done .todo-text { text-decoration: line-through; color: #94a3b8; }\n</style>\n<form id=\"todoForm\">\n  <input id=\"todoInput\" placeholder=\"今天要做什么？\">\n  <button id=\"addBtn\" type=\"submit\">添加</button>\n</form>\n<ul id=\"todoList\"></ul>\n<script>\n  const KEY = 'codelab_todos';\n  let todos = JSON.parse(localStorage.getItem(KEY) || '[]');\n  // 完成 render()、提交添加、点击切换完成、点击删除，并保存到 localStorage\n</script>",
+    "answer": "<style>\n  li { padding: 6px; display: flex; gap: 8px; }\n  li.done .todo-text { text-decoration: line-through; color: #94a3b8; }\n  .todo-text { flex: 1; cursor: pointer; }\n</style>\n<form id=\"todoForm\">\n  <input id=\"todoInput\" placeholder=\"今天要做什么？\">\n  <button id=\"addBtn\" type=\"submit\">添加</button>\n</form>\n<ul id=\"todoList\"></ul>\n<script>\n  const KEY = 'codelab_todos';\n  let todos = JSON.parse(localStorage.getItem(KEY) || '[]');\n  const form = document.getElementById('todoForm');\n  const input = document.getElementById('todoInput');\n  const list = document.getElementById('todoList');\n\n  function save() {\n    localStorage.setItem(KEY, JSON.stringify(todos));\n  }\n  function render() {\n    list.innerHTML = '';\n    todos.forEach(function (todo, index) {\n      const li = document.createElement('li');\n      if (todo.done) li.classList.add('done');\n      const span = document.createElement('span');\n      span.className = 'todo-text';\n      span.textContent = todo.text;\n      span.addEventListener('click', function () {\n        todos[index].done = !todos[index].done;\n        save();\n        render();\n      });\n      const del = document.createElement('button');\n      del.className = 'del';\n      del.type = 'button';\n      del.textContent = '删除';\n      del.addEventListener('click', function () {\n        todos.splice(index, 1);\n        save();\n        render();\n      });\n      li.appendChild(span);\n      li.appendChild(del);\n      list.appendChild(li);\n    });\n  }\n  form.addEventListener('submit', function (event) {\n    event.preventDefault();\n    const text = input.value.trim();\n    if (!text) return;\n    todos.push({ text: text, done: false });\n    input.value = '';\n    save();\n    render();\n  });\n  render();\n</script>",
+    "tests": [
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#todoInput",
+            "value": "买牛奶"
+          },
+          {
+            "action": "click",
+            "selector": "#addBtn"
+          },
+          {
+            "action": "input",
+            "selector": "#todoInput",
+            "value": "写作业"
+          },
+          {
+            "action": "click",
+            "selector": "#addBtn"
+          }
+        ],
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#todoList > li",
+            "exact": 2,
+            "label": "添加了两条待办"
+          },
+          {
+            "type": "dom",
+            "selector": "#todoList",
+            "containsText": "买牛奶",
+            "label": "列表包含买牛奶"
+          },
+          {
+            "type": "storage",
+            "key": "codelab_todos",
+            "jsonLength": 2
+          }
+        ],
+        "label": "添加两条待办并保存到 localStorage"
+      },
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#todoInput",
+            "value": "测试任务"
+          },
+          {
+            "action": "click",
+            "selector": "#addBtn"
+          },
+          {
+            "action": "click",
+            "selector": "#todoList > li:first-child .todo-text"
+          }
+        ],
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#todoList > li:first-child",
+            "hasClass": "done",
+            "label": "点击文字后加上 done 类"
+          }
+        ],
+        "label": "点击待办文字切换完成状态"
+      },
+      {
+        "type": "flow",
+        "actions": [
+          {
+            "action": "input",
+            "selector": "#todoInput",
+            "value": "待删除"
+          },
+          {
+            "action": "click",
+            "selector": "#addBtn"
+          },
+          {
+            "action": "click",
+            "selector": "#todoList > li:first-child .del"
+          }
+        ],
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#todoList > li",
+            "exact": 0,
+            "label": "删除后列表清空"
+          },
+          {
+            "type": "storage",
+            "key": "codelab_todos",
+            "jsonLength": 0
+          }
+        ],
+        "label": "点击删除按钮移除待办并同步存储"
+      },
+      {
+        "type": "flow",
+        "seedStorage": {
+          "codelab_todos": "[{\"text\":\"刷新后还在\",\"done\":false}]"
+        },
+        "checks": [
+          {
+            "type": "dom",
+            "selector": "#todoList",
+            "containsText": "刷新后还在",
+            "hidden": true
+          }
+        ],
+        "label": "隐藏测试：刷新后能从 localStorage 恢复待办",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "先把 todos 渲染成 li：每条包含 span.todo-text 和 button.del，并给它们绑定 click 事件。",
+      "提交表单时先 event.preventDefault()，push 新对象后调用 save() 和 render()，localStorage.setItem(KEY, JSON.stringify(todos))。"
+    ],
+    "answerCodeNote": ""
+  }
+}

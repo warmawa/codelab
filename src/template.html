@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>码上学 CodeLab · 交互式编程语言学习站</title>
+<meta name="description" content="码上学 CodeLab：边学边练的交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线运行。">
+<link rel="canonical" href="https://warmawa.github.io/codelab/">
+<meta name="theme-color" content="#10b981">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M18 22l10 10-10 10' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="码上学 CodeLab · 交互式编程语言学习站">
+<meta property="og:description" content="边学边练的交互式编程学习站：支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行，含自动评测、错题复习与结课项目课。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="码上学 CodeLab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://warmawa.github.io/codelab/">
+<meta property="og:image" content="https://warmawa.github.io/codelab/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="码上学 CodeLab · 学编程，不如马上敲一遍">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="码上学 CodeLab · 交互式编程语言学习站">
+<meta name="twitter:description" content="边学边练的交互式编程学习站，浏览器打开就能学编程。">
+<meta name="twitter:image" content="https://warmawa.github.io/codelab/og-cover.png">
+<style>
+/*__CSS__*/
+</style>
+<script>
+/* 首页优先渲染：CodeMirror 按需加载（进入课程或练习场时才请求），插件并行加载，失败自动降级为普通文本域 */
+(function () {
+  var CM_VERSION = '5.65.16';
+  var CM_BASES = [
+    'https://fastly.jsdelivr.net/npm/codemirror@' + CM_VERSION + '/',
+    'https://cdn.jsdelivr.net/npm/codemirror@' + CM_VERSION + '/',
+    'https://gcore.jsdelivr.net/npm/codemirror@' + CM_VERSION + '/',
+    'https://unpkg.com/codemirror@' + CM_VERSION + '/'
+  ];
+  function addCss(href, onerr) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    if (onerr) l.onerror = onerr;
+    document.head.appendChild(l);
+  }
+  addCss('https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+  function loadScript(url, timeout) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        try { s.remove(); } catch (e) { /* ignore */ }
+        reject(new Error('timeout'));
+      }, timeout || 3500);
+      s.src = url;
+      s.onload = function () { if (done) return; done = true; clearTimeout(timer); resolve(); };
+      s.onerror = function () { if (done) return; done = true; clearTimeout(timer); reject(new Error('error')); };
+      document.head.appendChild(s);
+    });
+  }
+  window.loadCodeMirror = function () {
+    if (window.__cmLoading) return window.__cmLoading;
+    window.__cmLoading = (async function () {
+      if (window.CodeMirror) return true;
+      var files = [
+        'lib/codemirror.min.js',
+        'mode/xml/xml.min.js',
+        'mode/javascript/javascript.min.js',
+        'mode/css/css.min.js',
+        'mode/htmlmixed/htmlmixed.min.js',
+        'mode/clike/clike.min.js',
+        'mode/python/python.min.js',
+        'addon/edit/matchbrackets.min.js',
+        'addon/edit/closebrackets.min.js',
+        'addon/hint/show-hint.min.js'
+      ];
+      var base = null;
+      for (var b = 0; b < CM_BASES.length; b++) {
+        try {
+          await loadScript(CM_BASES[b] + files[0], 3000);
+          if (window.CodeMirror) { base = CM_BASES[b]; break; }
+        } catch (e) { /* 尝试下一个 CDN */ }
+      }
+      if (!base) return false;
+      addCss(base + 'lib/codemirror.min.css');
+      addCss(base + 'theme/dracula.min.css');
+      addCss(base + 'addon/hint/show-hint.min.css');
+      // 插件并行加载，不再逐个等待
+      await Promise.all(files.slice(1).map(function (f) {
+        return loadScript(base + f, 4500).catch(function () { return null; });
+      }));
+      return !!window.CodeMirror;
+    })();
+    return window.__cmLoading;
+  };
+})();
+</script>
+</head>
+<body>
+<header id="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="#/" id="navLogo" aria-label="码上学首页">
+      <span class="logo-mark">&gt;_</span>
+      <span class="logo-text">码上学<small>CODELAB</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <button type="button" class="nav-link" data-nav="home">首页</button>
+      <button type="button" class="nav-link" data-nav="courses">课程</button>
+      <button type="button" class="nav-link" data-nav="playground">练习场</button>
+      <button type="button" class="nav-link" data-nav="roadmap">学习路线</button>
+      <button type="button" class="nav-link" data-nav="review">复习</button>
+      <button type="button" class="nav-link" data-nav="compare">语言对比</button>
+      <button type="button" class="nav-link" data-nav="errors">报错词典</button>
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="search-trigger" id="searchBtn" aria-label="搜索课程">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>搜索课程…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn feedback-btn" id="feedbackBtn" aria-label="反馈问题" title="反馈问题">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换深色 / 浅色主题"></button>
+      <button type="button" class="icon-btn mobile-menu-btn" id="menuBtn" aria-label="打开导航菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <button type="button" class="nav-link" data-nav="home">首页</button>
+    <button type="button" class="nav-link" data-nav="courses">全部课程</button>
+    <button type="button" class="nav-link" data-nav="playground">自由练习场</button>
+    <button type="button" class="nav-link" data-nav="roadmap">学习路线</button>
+    <button type="button" class="nav-link" data-nav="review">错题本与复习</button>
+    <button type="button" class="nav-link" data-nav="stats">学习统计</button>
+    <button type="button" class="nav-link" data-nav="compare">语言对比表</button>
+    <button type="button" class="nav-link" data-nav="errors">常见报错词典</button>
+  </div>
+</header>
+
+<main id="app"><div class="boot-loading">正在加载学习环境…</div></main>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索课程">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索课程、知识点，例如：循环、指针、Flex、链表…" autocomplete="off" spellcheck="false">
+      <span class="search-esc">ESC</span>
+    </div>
+    <div class="search-filters" id="searchFilters" role="tablist" aria-label="按语言筛选"></div>
+    <div class="search-meta-filters" id="searchMetaFilters" aria-label="按难度与主题筛选"></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="feedbackModal" hidden>
+  <div class="modal-panel feedback-panel" role="dialog" aria-modal="true" aria-label="反馈问题">
+    <div class="modal-head"><h2>反馈问题</h2><button type="button" class="modal-close" data-close="feedbackModal" aria-label="关闭">✕</button></div>
+    <p class="modal-tip">遇到解释器边界 bug、题目错误或显示异常？这里会自动附上当前页面、最近一次运行的代码和报错信息，点一下可直接在 GitHub 提交 Issue，也可以复制或下载后通过邮件发给开发者。</p>
+    <label class="modal-label" for="feedbackDesc">问题描述（可选）</label>
+    <textarea id="feedbackDesc" class="modal-textarea" rows="3" placeholder="例如：这段代码在真实 Python 里能运行，但教学引擎报错了…"></textarea>
+    <div class="modal-subhead"><span>自动诊断信息（可编辑）</span><button type="button" class="btn btn-ghost btn-sm" id="feedbackRefresh">↻ 刷新最近运行</button></div>
+    <textarea id="feedbackDiag" class="modal-textarea feedback-diag" rows="12" spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="feedbackIssue">在 GitHub 提交 Issue</button>
+      <button type="button" class="btn btn-ghost" id="feedbackCopy">⧉ 一键复制反馈</button>
+      <button type="button" class="btn btn-ghost" id="feedbackDownload">⬇ 下载反馈文件</button>
+      <button type="button" class="btn btn-ghost" data-close="feedbackModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="historyModal" hidden>
+  <div class="modal-panel history-panel" role="dialog" aria-modal="true" aria-label="代码历史快照">
+    <div class="modal-head"><h2>代码历史快照</h2><button type="button" class="modal-close" data-close="historyModal" aria-label="关闭">✕</button></div>
+    <p class="modal-tip">每次自动保存时都会留存一份快照（最多 12 份）。改乱了可以回到之前的版本。</p>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="posterModal" hidden>
+  <div class="modal-panel poster-panel" role="dialog" aria-modal="true" aria-label="学习进度海报">
+    <div class="modal-head"><h2>学习进度海报</h2><button type="button" class="modal-close" data-close="posterModal" aria-label="关闭">✕</button></div>
+    <div class="poster-body">
+      <canvas id="posterCanvas" width="720" height="960" aria-label="学习进度海报预览"></canvas>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="posterDownload">⬇ 下载海报 PNG</button>
+      <button type="button" class="btn btn-ghost" id="posterShare">⧉ 复制分享文案</button>
+      <button type="button" class="btn btn-ghost" data-close="posterModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script type="text/plain" id="runnerSrc">/*__WORKER__*/</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__EXERCISES__*/
+</script>
+<script>
+/*__PROJECTS__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+  "python": {
+    "title": "成绩统计器",
+    "lang": "python",
+    "file": "grade_stats.py",
+    "badge": "PY",
+    "intro": "读入一批成绩，输出总分、平均分、最高分、最低分和及格人数，并把统计结果整理成一份可读的报告。",
+    "outcomes": ["熟练使用 input / 循环 / 列表与格式化输出", "学会把统计逻辑拆成函数", "练习空输入与非法输入的异常处理"],
+    "requirements": [
+      "第一行输入学生人数 n，接下来 n 行每行一个 0~100 的整数成绩",
+      "输出：人数、总分、平均分（保留两位小数）、最高分、最低分、及格人数（≥60）",
+      "输入为空或成绩不是数字时给出友好提示，而不是抛出堆栈",
+      "把“求平均、找最值、统计及格”拆成独立函数，主流程只负责输入与展示"
+    ],
+    "stages": [
+      {"title": "阶段 1 · 读入数据", "goal": "读取人数和成绩列表，能正确处理空格与空行。", "tasks": ["用 input() 读入 n", "循环读入 n 个成绩并转成整数", "处理 n 为 0 的情况"], "acceptance": ["输入 3 / 80 / 95 / 60 时列表为 [80, 95, 60]", "输入 0 时不崩溃并提示没有成绩"]},
+      {"title": "阶段 2 · 统计函数", "goal": "实现 average / highest / lowest / pass_count 四个函数。", "tasks": ["average 返回总分 / 人数", "highest / lowest 不依赖内置 max/min 手写循环实现", "pass_count 统计 ≥60 的个数"], "acceptance": ["80、95、60 的平均为 78.33", "最高 95、最低 60、及格 2 人"]},
+      {"title": "阶段 3 · 报告与异常处理", "goal": "输出完整报告，并用 try/except 处理非法输入。", "tasks": ["格式化输出平均分保留两位小数", "把 int(input()) 放进 try/except ValueError", "遇到非法成绩提示后继续或优雅结束"], "acceptance": ["输出包含 5 项统计", "输入 abc 时显示“输入有误”而不是报错堆栈"]}
+    ],
+    "starterCode": "# 成绩统计器：把 TODO 补全\n\ndef average(scores):\n    # TODO: 返回平均分\n    return 0\n\ndef highest(scores):\n    # TODO: 返回最高分\n    return 0\n\ndef lowest(scores):\n    # TODO: 返回最低分\n    return 0\n\ndef pass_count(scores):\n    # TODO: 统计 >= 60 的人数\n    return 0\n\nn = int(input())\nscores = []\nfor i in range(n):\n    scores.append(int(input()))\n\nif not scores:\n    print(\"没有成绩\")\nelse:\n    print(\"人数:\", len(scores))\n    print(\"总分:\", sum(scores))\n    print(\"平均分:\", f\"{average(scores):.2f}\")\n    print(\"最高分:\", highest(scores), \"最低分:\", lowest(scores))\n    print(\"及格人数:\", pass_count(scores))\n",
+    "finalCode": "def average(scores):\n    return sum(scores) / len(scores)\n\n\ndef highest(scores):\n    best = scores[0]\n    for s in scores:\n        if s > best:\n            best = s\n    return best\n\n\ndef lowest(scores):\n    worst = scores[0]\n    for s in scores:\n        if s < worst:\n            worst = s\n    return worst\n\n\ndef pass_count(scores):\n    count = 0\n    for s in scores:\n        if s >= 60:\n            count += 1\n    return count\n\n\ndef main():\n    try:\n        n = int(input())\n    except ValueError:\n        print(\"输入有误：人数必须是整数\")\n        return\n    scores = []\n    for i in range(n):\n        try:\n            score = int(input())\n        except ValueError:\n            print(\"输入有误：成绩必须是整数\")\n            return\n        if score < 0 or score > 100:\n            print(\"输入有误：成绩应在 0~100 之间\")\n            return\n        scores.append(score)\n    if not scores:\n        print(\"没有成绩\")\n        return\n    print(\"人数:\", len(scores))\n    print(\"总分:\", sum(scores))\n    print(\"平均分:\", f\"{average(scores):.2f}\")\n    print(\"最高分:\", highest(scores), \"最低分:\", lowest(scores))\n    print(\"及格人数:\", pass_count(scores))\n\n\nmain()\n",
+    "readme": "# 成绩统计器（Python）\n\n## 功能\n- 输入学生人数与成绩\n- 输出人数、总分、平均分、最高分、最低分、及格人数\n- 对非法输入给出友好提示\n\n## 运行方式\n```bash\npython grade_stats.py\n```\n\n## 示例输入\n```\n3\n80\n95\n60\n```\n\n## 示例输出\n```\n人数: 3\n总分: 235\n平均分: 78.33\n最高分: 95 最低分: 60\n及格人数: 2\n```\n\n## 我学到的\n- 函数拆分与格式化输出\n- try / except 处理非法输入\n",
+    "commonErrors": [
+      {"issue": "空列表时调用 sum(scores) / len(scores) 触发除零", "fix": "在统计前先判断 if not scores: 并提前返回。"},
+      {"issue": "input() 读到空行导致 int('') 报 ValueError", "fix": "用 try/except ValueError 包住 int(input())，或先 strip 后校验。"},
+      {"issue": "最高分初始值写成 0，遇到全负分（或 0 分）会出错", "fix": "用 scores[0] 作为初始值，再遍历比较。"}
+    ]
+  },
+  "c": {
+    "title": "学生成绩管理系统",
+    "lang": "c",
+    "file": "student_scores.c",
+    "badge": "C",
+    "intro": "用结构体数组保存学生姓名与成绩，完成录入、统计、排序和报表输出。",
+    "outcomes": ["掌握 struct 数组与字符串拷贝", "练习冒泡排序与统计逻辑", "学会检查输入个数与边界"],
+    "requirements": [
+      "第一行输入学生人数 n（1~30），接下来 n 行每行是 姓名 成绩",
+      "输出总分、平均分（保留两位小数）、最高分学生姓名、及格人数",
+      "按成绩从高到低排序后输出完整名单（成绩相同按原顺序）",
+      "人数为 0 或超过 30 时提示并结束"
+    ],
+    "stages": [
+      {"title": "阶段 1 · 定义结构体并录入", "goal": "定义 struct Student 并用循环读入 n 条记录。", "tasks": ["定义 name[30] 与 score", "检查 n 的范围", "用 scanf 读入姓名和成绩"], "acceptance": ["输入 2 / 小明 90 / 小红 95 能保存两条记录"]},
+      {"title": "阶段 2 · 统计与排序", "goal": "计算总分、平均分、最高分、及格人数并完成排序。", "tasks": ["遍历计算总和与及格人数", "记录最高分及姓名", "用冒泡排序按成绩降序排列"], "acceptance": ["最高分输出 小红", "排序后第一名成绩 ≥ 第二名"]},
+      {"title": "阶段 3 · 输出报表与体验", "goal": "输出整齐的统计信息和排序名单。", "tasks": ["平均分用 %.2f 输出", "每行输出 名次 姓名 成绩", "检查输入失败时给出提示"], "acceptance": ["报表包含总分、平均分、最高分、及格人数", "名单按成绩降序输出"]}
+    ],
+    "starterCode": "#include <stdio.h>\n#include <string.h>\n\nstruct Student {\n    char name[30];\n    int score;\n};\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // TODO: 校验 n，录入学生，统计并排序输出\n    return 0;\n}\n",
+    "finalCode": "#include <stdio.h>\n#include <string.h>\n\nstruct Student {\n    char name[30];\n    int score;\n};\n\nint main() {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 30) {\n        printf(\"人数无效\\n\");\n        return 0;\n    }\n    struct Student cls[30];\n    int sum = 0, pass = 0, best = 0;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%s %d\", cls[i].name, &cls[i].score);\n        sum += cls[i].score;\n        if (cls[i].score >= 60) pass++;\n        if (i == 0 || cls[i].score > cls[best].score) best = i;\n    }\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (cls[j].score < cls[j + 1].score) {\n                struct Student t = cls[j];\n                cls[j] = cls[j + 1];\n                cls[j + 1] = t;\n            }\n        }\n    }\n    printf(\"总分: %d\\n\", sum);\n    printf(\"平均分: %.2f\\n\", sum * 1.0 / n);\n    printf(\"最高分: %s %d\\n\", cls[0].name, cls[0].score);\n    printf(\"及格人数: %d\\n\", pass);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d. %s %d\\n\", i + 1, cls[i].name, cls[i].score);\n    }\n    return 0;\n}\n",
+    "readme": "# 学生成绩管理系统（C）\n\n## 功能\n- 录入学生姓名和成绩\n- 统计总分、平均分、最高分、及格人数\n- 按成绩从高到低排序输出\n\n## 编译运行\n```bash\ngcc student_scores.c -o student_scores\n./student_scores\n```\n\n## 示例输入\n```\n3\n小明 80\n小红 95\n小刚 60\n```\n\n## 我学到的\n- struct 数组与冒泡排序\n- 输入校验与格式化输出\n",
+    "commonErrors": [
+      {"issue": "用 == 比较字符串姓名导致编译报错或结果错误", "fix": "C 语言比较字符串用 strcmp(a, b) == 0。"},
+      {"issue": "结构体交换时只交换了 score，没有交换整个结构体", "fix": "用 struct Student t = cls[j]; 整体交换。"},
+      {"issue": "平均分 sum / n 得到整数丢失小数", "fix": "写成 sum * 1.0 / n 并配合 %.2f。"}
+    ]
+  },
+  "cpp": {
+    "title": "带历史记录的简易计算器",
+    "lang": "cpp",
+    "file": "calculator.cpp",
+    "badge": "C++",
+    "intro": "读入若干四则运算表达式，输出结果并用 vector 保存历史记录，遇到除以 0 时给出清晰提示。",
+    "outcomes": ["掌握 cin / cout 与字符输入", "练习 vector 的 push_back 与遍历", "学会函数封装与异常情况处理"],
+    "requirements": [
+      "第一行输入运算次数 m，接下来 m 行每行格式为：数字 运算符 数字（如 6 * 7）",
+      "支持 + - * /，除法结果保留两位小数，除以 0 输出「除数不能为 0」",
+      "用 vector<string> 记录每条计算历史，最后输出历史记录",
+      "把所有计算封装在 calculate(a, op, b) 函数中"
+    ],
+    "stages": [
+      {"title": "阶段 1 · 读取表达式", "goal": "循环读入 m 组数字与运算符。", "tasks": ["cin >> m", "每次读入 double a, char op, double b", "识别非法运算符"], "acceptance": ["输入 2 / 6 * 7 / 8 / 2 能正确读入"]},
+      {"title": "阶段 2 · 计算与除零处理", "goal": "完成四则运算函数并处理除零。", "tasks": ["+ - * / 分别计算", "b == 0 时返回特殊提示", "结果保留合适的小数位"], "acceptance": ["6 * 7 输出 42", "8 / 0 输出 除数不能为 0"]},
+      {"title": "阶段 3 · 历史记录", "goal": "用 vector 保存每条算式并最后统一输出。", "tasks": ["拼接算式字符串和结果", "push_back 到 vector", "遍历输出历史"], "acceptance": ["历史记录条数等于 m", "每条记录包含原始算式与结果"]}
+    ],
+    "starterCode": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n\nstring calculate(double a, char op, double b) {\n    // TODO: 返回计算结果字符串或错误提示\n    return \"\";\n}\n\nint main() {\n    int m;\n    cin >> m;\n    vector<string> history;\n    // TODO: 循环读入并保存历史\n    return 0;\n}\n",
+    "finalCode": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n\nstring numToString(double x) {\n    if (x == (int)x) {\n        return \"\" + to_string((int)x);\n    }\n    return to_string(x);\n}\n\nstring calculate(double a, char op, double b) {\n    if (op == '+') return numToString(a + b);\n    if (op == '-') return numToString(a - b);\n    if (op == '*') return numToString(a * b);\n    if (op == '/') {\n        if (b == 0) return \"除数不能为 0\";\n        return numToString(a / b);\n    }\n    return \"不支持的运算符\";\n}\n\nint main() {\n    int m;\n    cin >> m;\n    vector<string> history;\n    for (int i = 0; i < m; i++) {\n        double a, b;\n        char op;\n        cin >> a >> op >> b;\n        string result = calculate(a, op, b);\n        string line = numToString(a) + \" \" + op + \" \" + numToString(b) + \" = \" + result;\n        cout << line << endl;\n        history.push_back(line);\n    }\n    cout << \"历史记录：\" << history.size() << \" 条\" << endl;\n    for (int i = 0; i < history.size(); i++) {\n        cout << i + 1 << \". \" << history[i] << endl;\n    }\n    return 0;\n}\n",
+    "readme": "# 带历史记录的简易计算器（C++）\n\n## 功能\n- 支持 + - * / 四则运算\n- 除零保护\n- vector 保存历史记录并统一输出\n\n## 编译运行\n```bash\ng++ calculator.cpp -o calculator\n./calculator\n```\n\n## 示例输入\n```\n2\n6 * 7\n8 / 0\n```\n\n## 我学到的\n- vector 与 string 的组合使用\n- 函数拆分与边界处理\n",
+    "commonErrors": [
+      {"issue": "输入运算符时用了 string，却用 == 和字符比较", "fix": "用 char op 读入单个运算符，或把字符串写成 \\\"+\\\"。"},
+      {"issue": "vector 没有包含头文件 <vector> / <string>", "fix": "在文件顶部补上 #include <vector> 和 #include <string>。"},
+      {"issue": "整数相除把小数截断", "fix": "用 double 变量接收输入与计算结果。"}
+    ]
+  },
+  "java": {
+    "title": "成绩统计小工具",
+    "lang": "java",
+    "file": "Main.java",
+    "badge": "Java",
+    "intro": "用 ArrayList 保存成绩，编写平均分、最高分方法，并用 LinkedHashMap 按固定顺序输出等级分布。",
+    "outcomes": ["掌握 ArrayList 与 LinkedHashMap 的使用", "练习 static 方法与数组/集合遍历", "学会处理空列表与越界输入"],
+    "requirements": [
+      "第一行输入人数 n，第二行起读入 n 个整数成绩",
+      "用 ArrayList<Integer> 保存成绩，写 average 与 max 方法",
+      "输出平均分（保留两位小数）、最高分",
+      "用 LinkedHashMap<String, Integer> 按 A/B/C/D/E 顺序统计各等级人数"
+    ],
+    "stages": [
+      {"title": "阶段 1 · 读入成绩", "goal": "用 Scanner 与 ArrayList 读入 n 个成绩。", "tasks": ["读取 n", "循环 add 到 ArrayList", "n 为 0 时输出提示"], "acceptance": ["输入 3 / 90 70 50 时列表长度 3"]},
+      {"title": "阶段 2 · 统计方法", "goal": "实现 average 和 max 两个静态方法。", "tasks": ["average 返回 double", "max 返回最高分", "方法参数使用 ArrayList<Integer>"], "acceptance": ["90/70/50 平均 70.00，最高 90"]},
+      {"title": "阶段 3 · 等级分布", "goal": "用 LinkedHashMap 统计各等级人数并输出。", "tasks": ["初始化 A~E 五个键为 0", "按 >=90 / >=80 / >=70 / >=60 / 其他 分类", "遍历 keySet 按顺序输出"], "acceptance": ["等级按 A B C D E 顺序输出", "各等级人数之和等于 n"]}
+    ],
+    "starterCode": "import java.util.*;\n\npublic class Main {\n    static double average(ArrayList<Integer> scores) {\n        // TODO: 返回平均分\n        return 0;\n    }\n\n    static int max(ArrayList<Integer> scores) {\n        // TODO: 返回最高分\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> scores = new ArrayList<>();\n        // TODO: 读入成绩并完成统计\n    }\n}\n",
+    "finalCode": "import java.util.*;\n\npublic class Main {\n    static double average(ArrayList<Integer> scores) {\n        int sum = 0;\n        for (int s : scores) sum += s;\n        return sum * 1.0 / scores.size();\n    }\n\n    static int max(ArrayList<Integer> scores) {\n        int best = scores.get(0);\n        for (int s : scores) {\n            if (s > best) best = s;\n        }\n        return best;\n    }\n\n    static String gradeOf(int score) {\n        if (score >= 90) return \"A\";\n        if (score >= 80) return \"B\";\n        if (score >= 70) return \"C\";\n        if (score >= 60) return \"D\";\n        return \"E\";\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> scores = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            scores.add(sc.nextInt());\n        }\n        if (scores.isEmpty()) {\n            System.out.println(\"没有成绩\");\n            return;\n        }\n        System.out.printf(\"平均分: %.2f%n\", average(scores));\n        System.out.println(\"最高分: \" + max(scores));\n        LinkedHashMap<String, Integer> dist = new LinkedHashMap<>();\n        String[] levels = {\"A\", \"B\", \"C\", \"D\", \"E\"};\n        for (String lv : levels) dist.put(lv, 0);\n        for (int s : scores) {\n            String lv = gradeOf(s);\n            dist.put(lv, dist.get(lv) + 1);\n        }\n        for (String lv : dist.keySet()) {\n            System.out.println(lv + \": \" + dist.get(lv) + \" 人\");\n        }\n    }\n}\n",
+    "readme": "# 成绩统计小工具（Java）\n\n## 功能\n- ArrayList 保存成绩\n- 计算平均分与最高分\n- LinkedHashMap 按 A~E 顺序输出等级分布\n\n## 编译运行\n```bash\njavac Main.java\njava Main\n```\n\n## 示例输入\n```\n4\n95\n82\n71\n45\n```\n\n## 我学到的\n- 集合框架与静态方法\n- LinkedHashMap 保持输出顺序\n",
+    "commonErrors": [
+      {"issue": "用 HashMap 输出等级时顺序不稳定", "fix": "需要固定顺序时使用 LinkedHashMap。"},
+      {"issue": "ArrayList 为空时直接 get(0) 导致越界", "fix": "先判断 scores.isEmpty() 再统计最高分。"},
+      {"issue": "整数相除导致平均分小数丢失", "fix": "用 sum * 1.0 / size 或强制转换 (double) sum / size。"}
+    ]
+  },
+  "javascript": {
+    "title": "待办清单网页",
+    "lang": "html",
+    "file": "todo.html",
+    "badge": "JS",
+    "intro": "一个可以直接使用的待办清单：添加、完成、删除、localStorage 持久化，完整覆盖 DOM、事件与本地存储。",
+    "outcomes": ["把 DOM 查询、创建、事件监听组合成完整页面", "理解表单提交与事件委托", "掌握数据驱动渲染：修改数组后重新 render"],
+    "requirements": [
+      "输入框 + 添加按钮：支持点击按钮和回车提交，空输入不添加",
+      "每条待办显示文字和删除按钮；点击文字切换完成状态（删除线）",
+      "左侧显示未完成数量，全部完成时给出提示",
+      "待办数组保存到 localStorage，刷新页面自动恢复"
+    ],
+    "stages": [
+      {"title": "阶段 1 · 页面结构与样式", "goal": "搭出表单、列表和统计区域，并写好基础样式。", "tasks": ["form#todoForm、input#todoInput、button#addBtn", "ul#todoList 与统计文字 #summary", "给 li.done 写删除线样式"], "acceptance": ["页面能显示输入框、按钮和空列表", "点击添加不会刷新页面"]},
+      {"title": "阶段 2 · 添加与渲染", "goal": "实现 render() 和表单提交，把 todos 渲染成列表。", "tasks": ["提交时 preventDefault", "trim 后为空直接返回", "push 新待办并调用 render()"], "acceptance": ["添加两条后列表有 2 个 li", "输入框在添加后被清空"]},
+      {"title": "阶段 3 · 完成与删除", "goal": "支持点击文字切换完成状态、点击删除移除条目。", "tasks": ["点击 .todo-text 修改 done 并重新渲染", "点击 .del 用 splice 删除", "更新未完成计数"], "acceptance": ["点击文字后 li 有 done 类", "删除后列表数量和计数同步变化"]},
+      {"title": "阶段 4 · 本地持久化", "goal": "把 todos 保存到 localStorage 并在启动时恢复。", "tasks": ["save() 中 JSON.stringify 写入", "启动时 JSON.parse(localStorage.getItem(KEY) || '[]')", "刷新或重新打开页面数据仍在"], "acceptance": ["localStorage 中有 codelab_todos", "重新加载后列表自动恢复"]}
+    ],
+    "starterCode": "<style>\n  body { font-family: system-ui, sans-serif; padding: 16px; }\n  li { display: flex; gap: 8px; padding: 6px; }\n  li.done .todo-text { text-decoration: line-through; color: #94a3b8; }\n</style>\n<form id=\"todoForm\">\n  <input id=\"todoInput\" placeholder=\"今天要做什么？\">\n  <button id=\"addBtn\" type=\"submit\">添加</button>\n</form>\n<p id=\"summary\">还有 0 项未完成</p>\n<ul id=\"todoList\"></ul>\n<script>\n  const KEY = 'codelab_todos';\n  let todos = JSON.parse(localStorage.getItem(KEY) || '[]');\n  // TODO: 实现 render / save / 提交添加 / 切换完成 / 删除\n</script>\n",
+    "finalCode": "<style>\n  body { font-family: system-ui, sans-serif; padding: 16px; max-width: 520px; margin: 0 auto; }\n  form { display: flex; gap: 8px; margin-bottom: 12px; }\n  #todoInput { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }\n  ul { list-style: none; padding: 0; }\n  li { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid #e2e8f0; }\n  .todo-text { flex: 1; cursor: pointer; }\n  li.done .todo-text { text-decoration: line-through; color: #94a3b8; }\n  .del { border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 4px 8px; cursor: pointer; }\n</style>\n<form id=\"todoForm\">\n  <input id=\"todoInput\" placeholder=\"今天要做什么？\" autocomplete=\"off\">\n  <button id=\"addBtn\" type=\"submit\">添加</button>\n</form>\n<p id=\"summary\">还有 0 项未完成</p>\n<ul id=\"todoList\"></ul>\n<script>\n  const KEY = 'codelab_todos';\n  let todos = JSON.parse(localStorage.getItem(KEY) || '[]');\n  const form = document.getElementById('todoForm');\n  const input = document.getElementById('todoInput');\n  const list = document.getElementById('todoList');\n  const summary = document.getElementById('summary');\n\n  function save() {\n    localStorage.setItem(KEY, JSON.stringify(todos));\n  }\n  function render() {\n    list.innerHTML = '';\n    let left = 0;\n    todos.forEach(function (todo, index) {\n      if (!todo.done) left++;\n      const li = document.createElement('li');\n      if (todo.done) li.classList.add('done');\n      const span = document.createElement('span');\n      span.className = 'todo-text';\n      span.textContent = todo.text;\n      span.addEventListener('click', function () {\n        todos[index].done = !todos[index].done;\n        save();\n        render();\n      });\n      const del = document.createElement('button');\n      del.className = 'del';\n      del.type = 'button';\n      del.textContent = '删除';\n      del.addEventListener('click', function () {\n        todos.splice(index, 1);\n        save();\n        render();\n      });\n      li.appendChild(span);\n      li.appendChild(del);\n      list.appendChild(li);\n    });\n    summary.textContent = left === 0 && todos.length > 0 ? '全部完成，太棒了！' : '还有 ' + left + ' 项未完成';\n  }\n  form.addEventListener('submit', function (event) {\n    event.preventDefault();\n    const text = input.value.trim();\n    if (!text) return;\n    todos.push({ text: text, done: false });\n    input.value = '';\n    save();\n    render();\n    input.focus();\n  });\n  render();\n</script>\n",
+    "readme": "# 待办清单网页（JavaScript）\n\n## 功能\n- 添加 / 完成 / 删除待办\n- 未完成数量统计\n- localStorage 持久化\n\n## 运行方式\n直接把 `todo.html` 用浏览器打开，或粘贴到本站自由练习场预览。\n\n## 我学到的\n- DOM 创建与事件绑定\n- 表单 submit 与 preventDefault\n- 用数组作为单一数据源，修改后重新渲染\n",
+    "commonErrors": [
+      {"issue": "删除按钮放在 form 里却没有写 type=\"button\"，点击时触发表单提交", "fix": "动态创建的按钮设置 del.type = 'button'。"},
+      {"issue": "点击文字删除或切换时索引错乱", "fix": "每次修改数据后重新 render()，在事件回调里使用当前 index 并重新绑定。"},
+      {"issue": "localStorage 读取到 null 直接 JSON.parse 报错", "fix": "写成 JSON.parse(localStorage.getItem(KEY) || '[]')。"}
+    ]
+  },
+  "html": {
+    "title": "个人主页",
+    "lang": "html",
+    "file": "profile.html",
+    "badge": "HTML",
+    "intro": "用语义化 HTML 和现代 CSS 做一张响应式个人主页：头像、简介、技能卡片、联系链接和悬停动效。",
+    "outcomes": ["掌握语义化标签与页面结构", "练习 Flex / Grid、媒体查询和过渡动画", "形成可展示的个人作品页面"],
+    "requirements": [
+      "包含 header 头像与姓名、main 简介与技能卡片、footer 联系方式",
+      "至少 3 个技能卡片，使用 Flex 或 Grid 排列",
+      "卡片有 border-radius、box-shadow 和 :hover 过渡",
+      "在 600px 以下屏幕下改为单列布局且无横向滚动"
+    ],
+    "stages": [
+      {"title": "阶段 1 · 语义化结构", "goal": "搭出 header / main / section / footer 的完整骨架。", "tasks": ["用 h1 写姓名、p 写一句简介", "技能区使用 section + 至少 3 张 .skill-card", "联系区使用带 href 的 a 标签"], "acceptance": ["页面有且仅有一个 h1", "包含 3 个 .skill-card 和至少 1 个 a[href]"]},
+      {"title": "阶段 2 · 卡片样式", "goal": "用 CSS 变量和卡片样式美化页面。", "tasks": ["设置主题色变量", "卡片圆角、阴影、内边距", "给卡片加 hover 位移过渡"], "acceptance": ["计算样式里 .skill-card 有圆角与阴影", "hover 规则包含 transform 或 transition"]},
+      {"title": "阶段 3 · 响应式与无障碍", "goal": "适配手机屏幕并补全 alt 等无障碍属性。", "tasks": ["@media (max-width: 600px) 改为单列", "给头像写 alt 文本", "确保文字对比度足够"], "acceptance": ["480px 宽度下页面无横向溢出", "卡片宽度随屏幕自适应"]}
+    ],
+    "starterCode": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>我的个人主页</title>\n  <style>\n    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n    /* TODO: 完成主题色、卡片样式和响应式布局 */\n  </style>\n</head>\n<body>\n  <header>\n    <h1>你的名字</h1>\n    <p>一句话介绍自己</p>\n  </header>\n  <main>\n    <section class=\"skills\">\n      <div class=\"skill-card\">HTML</div>\n    </section>\n  </main>\n  <footer>\n    <p>联系我：<a href=\"mailto:you@example.com\">邮箱</a></p>\n  </footer>\n</body>\n</html>\n",
+    "finalCode": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>我的个人主页</title>\n  <style>\n    :root { --brand: #0d9f74; --bg: #f1f5f9; --text: #0f172a; }\n    * { box-sizing: border-box; }\n    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: var(--text); padding: 28px 16px; }\n    .page { max-width: 880px; margin: 0 auto; }\n    header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }\n    .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; }\n    h1 { margin: 0 0 6px; font-size: 28px; }\n    header p { margin: 0; color: #475569; }\n    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }\n    .skill-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 10px 24px rgba(15, 23, 42, .08); transition: transform .2s ease, box-shadow .2s ease; }\n    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(15, 23, 42, .14); }\n    .skill-card h2 { margin: 0 0 8px; font-size: 18px; color: var(--brand); }\n    .skill-card p { margin: 0; color: #475569; line-height: 1.6; }\n    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid #cbd5e1; color: #475569; }\n    footer a { color: var(--brand); }\n    @media (max-width: 600px) {\n      header { flex-direction: column; align-items: flex-start; }\n      .skills { grid-template-columns: 1fr; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"page\">\n    <header>\n      <div class=\"avatar\" aria-hidden=\"true\">码</div>\n      <div>\n        <h1>小明</h1>\n        <p>正在学习前端开发的计算机专业学生</p>\n      </div>\n    </header>\n    <main>\n      <section class=\"skills\" aria-label=\"技能\">\n        <article class=\"skill-card\"><h2>HTML / CSS</h2><p>能写语义化页面，用 Flex 和 Grid 完成响应式布局。</p></article>\n        <article class=\"skill-card\"><h2>JavaScript</h2><p>掌握 DOM、事件、localStorage 和 fetch，能独立完成待办清单。</p></article>\n        <article class=\"skill-card\"><h2>数据结构与算法</h2><p>熟悉数组、链表、栈、队列、排序与二分查找。</p></article>\n      </section>\n    </main>\n    <footer>\n      <p>联系我：<a href=\"mailto:you@example.com\">you@example.com</a> · <a href=\"https://www.runoob.com/\">学习笔记</a></p>\n    </footer>\n  </div>\n</body>\n</html>\n",
+    "readme": "# 个人主页（HTML / CSS）\n\n## 页面结构\n- header：头像 + 姓名 + 简介\n- main：3 张技能卡片\n- footer：联系方式\n\n## 使用方式\n直接用浏览器打开 `profile.html`，修改姓名、简介和技能卡片即可发布。\n\n## 特性\n- Flex / Grid 响应式布局\n- 卡片悬停动效\n- 600px 以下自动单列\n",
+    "commonErrors": [
+      {"issue": "Grid 三列在手机上挤成一团或溢出", "fix": "在 @media (max-width: 600px) 中把 grid-template-columns 改成 1fr。"},
+      {"issue": "box-shadow 写成了 shadow 或 forgot 分号", "fix": "检查属性名 box-shadow 与每条声明末尾的分号。"},
+      {"issue": "用 <div class=\"card\"> 但 CSS 里写成了 #card", "fix": "统一 class 选择器 .card 与页面上的 class 名。"}
+    ]
+  },
+  "dsa": {
+    "title": "排序与查找综合练习",
+    "lang": "python",
+    "file": "sort_search.py",
+    "badge": "DSA",
+    "intro": "实现冒泡排序与二分查找，统计比较次数，并输出排序结果与目标值位置。",
+    "outcomes": ["手写冒泡排序并理解 O(n²)", "掌握二分查找边界与比较次数统计", "练习处理重复值与不存在的目标"],
+    "requirements": [
+      "第一行输入整数 n，接下来 n 行每行一个整数，最后一行输入目标值 target",
+      "实现 bubble_sort(arr) 升序排序并返回比较次数",
+      "实现 binary_search(arr, target) 返回下标或 -1，并统计比较次数",
+      "输出：排序结果（空格分隔）、目标下标、查找比较次数"
+    ],
+    "stages": [
+      {"title": "阶段 1 · 冒泡排序", "goal": "实现 bubble_sort 并正确处理相邻交换。", "tasks": ["双层循环，外层 n-1 趟", "相邻元素逆序时交换", "每比较一次计数 +1"], "acceptance": ["[3,1,2] 排序为 [1,2,3]", "比较次数为 3"]},
+      {"title": "阶段 2 · 二分查找", "goal": "在有序数组上实现 lower_bound 风格的二分查找。", "tasks": ["维护 left / right 区间", "每次取中间值与 target 比较", "找到返回下标，找不到返回 -1"], "acceptance": ["在 [1,3,5,7,9] 中找到 7 的下标 3", "找不到 4 时返回 -1"]},
+      {"title": "阶段 3 · 输出与边界测试", "goal": "整理输出格式并处理空数组、重复值和目标不存在。", "tasks": ["输出排序后的所有数字", "输出下标与比较次数", "n=0 时安全处理"], "acceptance": ["示例输出与预期一致", "重复值排序正确且不崩溃"]}
+    ],
+    "starterCode": "def bubble_sort(arr):\n    # TODO: 原地升序排序，返回比较次数\n    return 0\n\ndef binary_search(arr, target):\n    # TODO: 返回 (下标, 比较次数)，找不到下标为 -1\n    return -1, 0\n\nn = int(input())\narr = []\nfor i in range(n):\n    arr.append(int(input()))\ntarget = int(input())\n\n# TODO: 调用函数并输出结果\n",
+    "finalCode": "def bubble_sort(arr):\n    n = len(arr)\n    compares = 0\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            compares += 1\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n    return compares\n\n\ndef binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    compares = 0\n    while left <= right:\n        mid = (left + right) // 2\n        compares += 1\n        if arr[mid] == target:\n            return mid, compares\n        if arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1, compares\n\n\ndef main():\n    raw = input().strip()\n    n = int(raw) if raw else 0\n    arr = []\n    for i in range(n):\n        arr.append(int(input()))\n    target = int(input())\n    sort_compares = bubble_sort(arr)\n    idx, search_compares = binary_search(arr, target)\n    print(\"排序结果:\", \" \".join(str(x) for x in arr))\n    print(\"目标下标:\", idx)\n    print(\"排序比较次数:\", sort_compares)\n    print(\"查找比较次数:\", search_compares)\n\n\nmain()\n",
+    "readme": "# 排序与查找综合练习（Python）\n\n## 功能\n- 冒泡排序并统计比较次数\n- 二分查找目标值并统计比较次数\n- 输出排序结果与目标下标\n\n## 运行方式\n```bash\npython sort_search.py\n```\n\n## 示例输入\n```\n5\n1\n3\n5\n7\n9\n5\n```\n\n## 我学到的\n- 冒泡排序的循环边界与复杂度\n- 二分查找的区间维护与边界处理\n",
+    "commonErrors": [
+      {"issue": "二分查找写 while left < right 导致最后一个元素漏查", "fix": "使用 while left <= right，并在找到时提前返回。"},
+      {"issue": "冒泡排序内层循环写成 range(n)，导致重复比较已排好的元素", "fix": "内层用 range(n - 1 - i)。"},
+      {"issue": "把排序结果打印成 Python 列表格式 [1, 2, 3]", "fix": "用 ' '.join(str(x) for x in arr) 输出空格分隔的数字。"}
+    ]
+  }
+}
