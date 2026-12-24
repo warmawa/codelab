@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>码上学 CodeLab · 交互式编程语言学习站</title>
-<meta name="description" content="码上学 CodeLab：边学边练的交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线运行。">
+<meta name="description" content="码上学 CodeLab：免费、免注册的交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线运行，边学边练，学习进度只保存在本机浏览器。">
 <link rel="canonical" href="https://warmawa.github.io/codelab/">
 <meta name="theme-color" content="#10b981">
+<link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M18 22l10 10-10 10' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:title" content="码上学 CodeLab · 交互式编程语言学习站">
-<meta property="og:description" content="边学边练的交互式编程学习站：支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行，含自动评测、错题复习与结课项目课。">
+<meta property="og:description" content="免费、免注册的交互式编程学习站：支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行，含自动评测、错题复习与结课项目课，学习进度只存在本机。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="码上学 CodeLab">
 <meta property="og:locale" content="zh_CN">
@@ -20,12 +21,21 @@
 <meta property="og:image:alt" content="码上学 CodeLab · 学编程，不如马上敲一遍">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="码上学 CodeLab · 交互式编程语言学习站">
-<meta name="twitter:description" content="边学边练的交互式编程学习站，浏览器打开就能学编程。">
+<meta name="twitter:description" content="边学边练的交互式编程学习站，浏览器打开就能学编程，免费免注册。">
 <meta name="twitter:image" content="https://warmawa.github.io/codelab/og-cover.png">
 <style>
 /* ============================================================
  * 码上学 CodeLab · 样式
  * ============================================================ */
+/* 等宽字体自托管（JetBrains Mono 可变字体 · 拉丁子集，约 40KB）；中文走系统字体，不再请求外部字体 CDN */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   --bg: #f6f8fb;
   --bg-grad-1: rgba(16, 185, 129, .10);
@@ -56,8 +66,8 @@
   --shadow-lg: 0 20px 50px rgba(15, 23, 42, .12);
   --radius: 16px;
   --radius-sm: 10px;
-  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 html[data-theme="dark"] {
@@ -178,7 +188,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   background: linear-gradient(120deg, #0d9f74, #2563eb 80%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-sub { font-size: 16.5px; line-height: 1.85; color: var(--text-2); margin: 0 0 28px; max-width: 520px; }
+.hero-sub { font-size: 16.5px; line-height: 1.85; color: var(--text-2); margin: 0 0 14px; max-width: 520px; }
+.hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 24px; font-size: 12.5px; color: var(--text-3); }
+.hero-trust span, .hero-trust a { display: inline-flex; align-items: center; gap: 5px; }
+.hero-trust span::before { content: "✓"; color: var(--brand); font-weight: 800; }
+.hero-trust a { color: var(--text-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.hero-trust a:hover { color: var(--brand-strong); text-decoration-color: var(--brand); }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 34px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -291,8 +306,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* 底部 */
 .site-footer { border-top: 1px solid var(--border); padding: 34px 0 42px; margin-top: 30px; color: var(--text-3); font-size: 13.5px; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-weight: 600; }
+.footer-meta { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--text-3); }
+.footer-links a { color: var(--brand-strong); font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.footer-links a:hover { text-decoration-color: currentColor; }
 
 /* ---------------- 课程学习页 ---------------- */
 .course-layout { display: flex; gap: 28px; align-items: flex-start; max-width: 1280px; margin: 0 auto; padding: 26px 24px 60px; }
@@ -432,6 +451,32 @@ html[data-theme="dark"] .lesson-article .lp code, html[data-theme="dark"] .llist
 .out-preview iframe { display: block; width: 100%; border: none; border-radius: 8px; background: #fff; }
 .code-note { padding: 10px 16px; font-size: 13px; line-height: 1.75; color: #8ea3c4; background: #0d1629; border-top: 1px solid rgba(255, 255, 255, .05); }
 .code-note::before { content: "💡 "; }
+
+/* 代码块全屏编辑（手机端写长代码时使用） */
+body.cx-fs-lock { overflow: hidden; }
+.code-btn .fs-ico-close { display: none; }
+.cx-fs .code-btn .fs-ico-open { display: none; }
+.cx-fs .code-btn .fs-ico-close { display: inline; }
+.code-block.cx-fs {
+  position: fixed; inset: 0; z-index: 90; margin: 0 !important; border-radius: 0; border: none; box-shadow: none;
+  display: flex; flex-direction: column; overflow: hidden; background: #0c1426;
+}
+.code-block.cx-fs .code-head { flex-shrink: 0; }
+.code-block.cx-fs .editor-wrap { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.code-block.cx-fs .editor-wrap .CodeMirror { flex: 1 1 auto; height: auto !important; min-height: 0; padding: 8px 0; font-size: 15px; line-height: 1.7; }
+.code-block.cx-fs .editor-wrap .CodeMirror-scroll { height: 100%; }
+.code-block.cx-fs .fallback-editor { flex: 1 1 auto; height: auto !important; min-height: 0; padding: 14px 16px; font-size: 15px; line-height: 1.7; }
+.code-block.cx-fs .run-output { flex: 0 0 auto; max-height: 42vh; overflow-y: auto; }
+.code-block.cx-fs .code-note, .code-block.cx-fs .ex-selftest { display: none; }
+.pg-grid.cx-fs {
+  position: fixed; inset: 0; z-index: 90; margin: 0; padding: 12px; background: var(--bg); overflow-y: auto;
+  grid-template-columns: 1fr; align-content: start; gap: 12px;
+}
+.pg-grid.cx-fs .pg-panel { height: 52vh; min-height: 0; }
+.pg-grid.cx-fs .pg-panel .editor-wrap .CodeMirror { flex: 1 1 auto; height: auto !important; min-height: 0; }
+.pg-grid.cx-fs .pg-panel .fallback-editor { flex: 1 1 auto; height: auto !important; min-height: 0; }
+.pg-grid.cx-fs .pg-output { min-height: 32vh; }
+.pg-grid.cx-fs .pg-output .out-body { min-height: 180px; }
 
 /* 测验 */
 .quiz-card { margin: 26px 0 8px; padding: 20px 22px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
@@ -737,6 +782,10 @@ html[data-theme="dark"] .search-item-snippet mark { color: #e6edf7; }
   .code-btn kbd { display: none; }
   .code-btn.copy { display: none; }
   .code-btn.reset { display: inline-flex; }
+  /* 全屏编辑时输入框字号 16px，避免 iOS 聚焦时自动放大页面 */
+  .code-block.cx-fs .editor-wrap .CodeMirror, .code-block.cx-fs .fallback-editor { font-size: 16px; }
+  .code-block.cx-fs .run-output { max-height: 38vh; }
+  .hero-trust { gap: 5px 12px; font-size: 12px; }
   .autosave { font-size: 10.5px; }
   .lesson-nav { flex-direction: column-reverse; align-items: stretch; }
   .lesson-nav .btn { width: 100%; }
@@ -1333,6 +1382,8 @@ html[data-theme="dark"] .weak-empty { background: rgba(16, 185, 129, .1); border
 }
 
 </style>
+<!-- 访问统计配置（默认关闭，不填写 ID 不会加载任何第三方脚本）；说明见 analytics.js -->
+<script src="analytics.js"></script>
 <script>
 /* 首页优先渲染：CodeMirror 按需加载（进入课程或练习场时才请求），插件并行加载，失败自动降级为普通文本域 */
 (function () {
@@ -1350,7 +1401,7 @@ html[data-theme="dark"] .weak-empty { background: rgba(16, 185, 129, .1); border
     if (onerr) l.onerror = onerr;
     document.head.appendChild(l);
   }
-  addCss('https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+  // 中文字体使用系统字体栈（苹方 / 鸿蒙 / 微软雅黑），不再请求第三方字体 CDN；等宽字体自托管在 fonts/ 目录
   function loadScript(url, timeout) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
@@ -5910,6 +5961,20 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
   const LS_KEY = 'msxue_state_v1';
   const SITE_URL = 'https://warmawa.github.io/codelab/';
   const GITHUB_REPO = 'warmawa/codelab';
+
+  /* ---------------- 匿名访问统计（配置在根目录 analytics.js，默认关闭） ---------------- */
+  // 只上报页面与操作事件，不包含代码内容、输入文本或任何个人身份信息；未配置时为空操作。
+  function cxTrack(event, props) {
+    try {
+      if (typeof window.cxTrack === 'function') window.cxTrack(event, props);
+    } catch (e) { /* 统计失败不影响学习 */ }
+  }
+  function analyticsEnabled() {
+    return !!window.CX_ANALYTICS_ON;
+  }
+
+  // 代码块工具栏的「全屏」按钮（课程示例 / 练习 / 练习场共用）
+  const FS_BTN_HTML = '<button type="button" class="code-btn fullscreen" title="全屏编辑" aria-label="全屏编辑" aria-pressed="false"><svg class="fs-ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="fs-ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></svg><span class="fs-label">全屏</span></button>';
   // 分享链接：线上访问时用当前地址，本地双击打开（file://）时回退到正式站点地址
   function siteShareBase() {
     try {
@@ -7246,6 +7311,44 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
     };
   }
 
+  /* ---------------- 代码块全屏编辑 ---------------- */
+  // 给按钮与目标容器（.code-block 或 .pg-grid）绑定全屏开关；按 Esc 或再次点击退出
+  function bindFullscreenToggle(btn, target, getEditor) {
+    if (!btn || !target) return;
+    const label = $('.fs-label', btn);
+    let on = false;
+    const apply = (next) => {
+      if (next === on) return;
+      on = next;
+      target.classList.toggle('cx-fs', on);
+      document.body.classList.toggle('cx-fs-lock', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? '退出全屏（Esc）' : '全屏编辑';
+      if (label) label.textContent = on ? '退出' : '全屏';
+      const ed = getEditor && getEditor();
+      if (!ed) return;
+      cxTrack('fullscreen_edit', { on: on ? 1 : 0 });
+      requestAnimationFrame(() => {
+        ed.refresh();
+        if (on) { try { ed.focus(); } catch (e) { /* ignore */ } }
+      });
+      // 布局稳定后再刷新一次，避免 CodeMirror 尺寸测量滞后导致光标错位
+      setTimeout(() => ed.refresh(), 140);
+    };
+    btn.addEventListener('click', () => apply(!on));
+    target.__cxExitFs = () => apply(false);
+  }
+  function exitAnyFullscreen() {
+    let closed = false;
+    $$('.cx-fs').forEach(el => {
+      if (typeof el.__cxExitFs === 'function') { el.__cxExitFs(); closed = true; }
+    });
+    if (document.body.classList.contains('cx-fs-lock') && !document.querySelector('.cx-fs')) {
+      document.body.classList.remove('cx-fs-lock');
+    }
+    return closed;
+  }
+
   /* ---------------- 概念可视化（递归 / 作用域 / 赋值与比较 / 指针与引用） ---------------- */
   const CONCEPT_MAP = {
     'python-2': ['assign'], 'python-3': ['assign'], 'python-6': ['scope', 'recursion'],
@@ -7691,6 +7794,12 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
               <div class="hero-badge"><span class="dot"></span>${COURSES.length} 门课程 · ${totalLessons} 节互动课 · ${totalEx} 道动手练习 · 浏览器直接运行</div>
               <h1>学编程，不如<br><em>马上敲一遍</em></h1>
               <p class="hero-sub">码上学是一个为初学者打造的交互式编程学习站。像读教程一样轻松，却能手写代码、实时运行、边学边测、动手做题——不用装任何软件，打开就能学。</p>
+              <div class="hero-trust">
+                <span>学习进度只存本机</span>
+                <span>免注册</span>
+                <span>免费使用</span>
+                <a href="https://github.com/${GITHUB_REPO}" target="_blank" rel="noopener">开源代码 · GitHub ↗</a>
+              </div>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="${ctaHash}" id="heroCta">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>${ctaText}
@@ -7866,7 +7975,14 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
               <span class="logo-mark" style="width:30px;height:30px;border-radius:8px;font-size:12px;">&gt;_</span>
               码上学 CodeLab · 边学边练的交互式编程学习站
             </div>
-            <div>课程体系参考 runoob.com，所有示例均可直接运行（Python / C / C++ / Java 为教学版解释器，Python 可切换真实 Pyodide 模式，JS 在隔离 Worker 中运行）</div>
+            <div class="footer-meta">
+              <div>课程体系参考 runoob.com，所有示例均可直接运行（Python / C / C++ / Java 为教学版解释器，Python 可切换真实 Pyodide 模式，JS 在隔离 Worker 中运行）</div>
+              <div class="footer-links">
+                <a href="https://github.com/${GITHUB_REPO}" target="_blank" rel="noopener">开源仓库 GitHub ↗</a>
+                <span>学习进度只保存在本机浏览器，无需注册</span>
+                ${analyticsEnabled() ? '<span>站点仅做匿名访问统计（不记录代码内容与个人信息）</span>' : ''}
+              </div>
+            </div>
           </div>
         </footer>
       </div>`;
@@ -7913,6 +8029,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
             <button type="button" class="code-btn history" title="查看历史快照并恢复">🕘 历史</button>
             <button type="button" class="code-btn copy" title="复制当前代码">⧉ 复制</button>
             <button type="button" class="code-btn reset" title="恢复为示例代码">↺ 重置</button>
+            ${FS_BTN_HTML}
             <button type="button" class="code-btn run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>运行<kbd>Ctrl ⏎</kbd></button>
           </div>
         </div>
@@ -7992,6 +8109,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
               <button type="button" class="code-btn fmt ex-fmt" title="整理缩进（不改变逻辑）">⌘ 整理</button>
               <button type="button" class="code-btn history ex-history" title="查看历史快照并恢复">🕘 历史</button>
               <button type="button" class="code-btn reset ex-reset" title="恢复为起始代码">↺ 重置</button>
+              ${FS_BTN_HTML}
               <button type="button" class="code-btn run ex-run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>运行并测试</button>
             </div>
           </div>
@@ -8066,6 +8184,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
           statusEl.className = 'out-status ok';
           statusEl.textContent = '已渲染';
           if (iframe) { iframe.srcdoc = ''; setTimeout(() => { iframe.srcdoc = buildPreviewDoc(code); }, 30); }
+          cxTrack('code_run', { where: 'lesson', lang: 'html', ok: 1 });
           return;
         }
         if (outBody) outBody.textContent = '';
@@ -8088,18 +8207,21 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
             statusEl.className = 'out-status err';
             statusEl.textContent = res.timeout ? '已超时停止' : res.stopped ? '已停止运行' : '运行出错 · ' + res.ms + ' ms';
             if (editor) editor.markError(res.line);
+            cxTrack('code_run', { where: 'lesson', lang: block.lang, ok: 0 });
           } else {
             statusEl.className = 'out-status ok';
             statusEl.textContent = '运行成功 · ' + res.ms + ' ms';
             recordActivity('run');
             bumpStat('run');
             save();
+            cxTrack('code_run', { where: 'lesson', lang: block.lang, ok: 1 });
           }
         } catch (e) {
           if (outBody) outBody.textContent = '';
           if (outErr) outErr.textContent = (e && e.message) || String(e);
           statusEl.className = 'out-status err';
           statusEl.textContent = '运行失败';
+          cxTrack('code_run', { where: 'lesson', lang: block.lang, ok: 0 });
         } finally {
           currentJob = null;
           setRunning(false);
@@ -8107,6 +8229,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
       };
 
       editor = makeEditor(textarea, block.lang, doRun);
+      bindFullscreenToggle($('.code-btn.fullscreen', el), el, () => editor);
       runBtn.addEventListener('click', doRun);
 
       let saveTimer = null;
@@ -8203,6 +8326,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
       const isHtml = course.id === 'html' || ex.kind === 'html';
       const editorLang = isHtml ? 'html' : (course.id === 'dsa' ? 'python' : course.id);
       const editor = makeEditor(textarea, editorLang, () => doRunEx());
+      bindFullscreenToggle($('.code-btn.fullscreen', card), $('.ex-editor-block', card), () => editor);
       const runBtn = $('.ex-run', card);
       const resetBtn = $('.ex-reset', card);
       const fmtBtn = $('.ex-fmt', card);
@@ -8419,7 +8543,10 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
             return;
           }
           m.attempts = (m.attempts || 0) + 1;
-          if (!isRetry) bumpStat('ex', passed === total);
+          if (!isRetry) {
+            bumpStat('ex', passed === total);
+            cxTrack('exercise_run', { course: course.id, lesson: ch.id, ok: passed === total ? 1 : 0, tests: total });
+          }
           const failRes = valid.find(o => !o.ok && o.res);
           setLastRun({ where: '练习 · ' + ex.title, lang: editorLang, code, stdin: ex.tests && ex.tests[0] ? (ex.tests[0].stdin || '') : '', res: failRes ? failRes.res : { output: '', error: null, hint: '' } });
           if (passed === total) {
@@ -8437,6 +8564,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
             if (!wasSolved) {
               store.ex[ch.id] = true;
               recordActivity('ex');
+              cxTrack('exercise_pass', { course: course.id, lesson: ch.id, independent: usedAnswer ? 0 : 1 });
             }
             if (wasWrong) toast('🎉 错题订正成功，已安排下次间隔复习！');
             else if (usedAnswer) toast('✓ 测试通过（参考完成）：建议重置后独立再写一遍');
@@ -8812,6 +8940,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
             store.quiz[ch.id] = true;
             if (isRedo) { qm.reviewCorrect = (qm.reviewCorrect || 0) + 1; qm.redoPass = true; }
             bumpStat('quiz', true);
+            cxTrack('quiz_answer', { course: course.id, lesson: ch.id, ok: 1, redo: isRedo ? 1 : 0 });
             save();
             explain.className = 'quiz-explain show';
             if (isRedo) {
@@ -8838,6 +8967,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
             btn.disabled = true;
             addWrong(ch.id, 'quiz');
             bumpStat('quiz', false);
+            cxTrack('quiz_answer', { course: course.id, lesson: ch.id, ok: 0, redo: isRedo ? 1 : 0 });
             save();
             const mis = (q.misconceptions && (q.misconceptions[pick] || q.misconceptions[String(pick)])) ||
               ('“' + q.options[pick] + '”不符合题意。' + (q.explain || '再对照知识点想一想正确选项。'));
@@ -8869,6 +8999,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
       if (!store.done[ch.id]) {
         store.done[ch.id] = true;
         recordActivity('read');
+        cxTrack('lesson_done', { course: course.id, lesson: ch.id });
         save();
         refreshProgress();
         if (idx < total - 1) toast('🎉 已完成本节，继续加油！');
@@ -9346,8 +9477,9 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
               <div class="code-actions">
                 <span class="autosave${hasSaved ? ' show' : ''}" id="pgSaveFlag">✓ 已自动保存</span>
                 <button type="button" class="code-btn" id="pgFmt" title="整理缩进（不改变逻辑）">⌘ 整理</button>
-                <button type="button" class="code-btn" id="pgHistory" title="查看历史快照并恢复">🕘 历史</button>
-                <button type="button" class="code-btn" id="pgCopy" title="复制当前代码">⧉ 复制</button>
+                <button type="button" class="code-btn history" id="pgHistory" title="查看历史快照并恢复">🕘 历史</button>
+                <button type="button" class="code-btn copy" id="pgCopy" title="复制当前代码">⧉ 复制</button>
+                <button type="button" class="code-btn fullscreen" id="pgFs" title="全屏编辑" aria-label="全屏编辑" aria-pressed="false"><svg class="fs-ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="fs-ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></svg><span class="fs-label">全屏</span></button>
                 <button type="button" class="code-btn run" id="pgRun"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>运行<kbd>Ctrl ⏎</kbd></button>
               </div>
             </div>
@@ -9450,6 +9582,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
         statusEl.textContent = '实时预览';
         iframe.srcdoc = '';
         setTimeout(() => { iframe.srcdoc = buildPreviewDoc(code); }, 30);
+        cxTrack('code_run', { where: 'playground', lang: 'html', ok: 1 });
         return;
       }
       previewEl.hidden = true;
@@ -9495,6 +9628,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
           statusEl.className = 'out-status err';
           statusEl.textContent = res.timeout ? '已超时停止' : res.stopped ? '已停止运行' : '运行出错 · ' + res.ms + ' ms';
           editor.markError(res.line);
+          cxTrack('code_run', { where: 'playground', lang: runLang, ok: 0 });
         } else {
           statusEl.className = 'out-status ok';
           const modeTag = res.pyodide ? '真实 Python' : (usePyodide && res.fallback ? '教学引擎' : (runLang === 'python' ? '教学引擎' : ''));
@@ -9502,12 +9636,14 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
           recordActivity('run');
           bumpStat('run');
           save();
+          cxTrack('code_run', { where: 'playground', lang: runLang, ok: 1 });
         }
       } catch (e) {
         outEl.textContent = '';
         errEl.textContent = (e && e.message) || String(e);
         statusEl.className = 'out-status err';
         statusEl.textContent = '运行失败';
+        cxTrack('code_run', { where: 'playground', lang: runLang, ok: 0 });
       } finally {
         currentJob = null;
         setRunning(false);
@@ -9515,6 +9651,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
     };
 
     editor = makeEditor(textarea, lang, doRun);
+    bindFullscreenToggle($('#pgFs'), $('.pg-grid', app), () => editor);
     pushHistory('pg:' + lang, editor.getValue());
     runBtn.addEventListener('click', doRun);
     editor.onChange(() => { editor.clearError(); persist(); });
@@ -10244,6 +10381,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
       const desc = ($('#feedbackDesc') && $('#feedbackDesc').value || '').trim();
       const diag = ($('#feedbackDiag') && $('#feedbackDiag').value || '').trim();
       const text = (desc ? desc + '\n\n' : '') + diag;
+      cxTrack('feedback_copy');
       copyText(text).then(ok => toast(ok ? '✓ 已复制反馈内容，可直接粘贴发送' : '复制失败，请手动全选文本框复制'));
     });
     const fbDownload = $('#feedbackDownload');
@@ -10253,6 +10391,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
       const d = new Date();
       const name = `码上学-反馈-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.txt`;
       downloadBlob(name, (desc ? desc + '\n\n' : '') + diag, 'text/plain;charset=utf-8');
+      cxTrack('feedback_download');
       toast('已下载反馈文件 ' + name);
     });
     const fbIssue = $('#feedbackIssue');
@@ -10263,6 +10402,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
       const title = '问题反馈：' + (desc ? desc.split('\n')[0].slice(0, 40) : '请简单描述你遇到的问题');
       const newIssue = 'https://github.com/' + GITHUB_REPO + '/issues/new';
       const url = newIssue + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+      cxTrack('feedback_issue');
       if (url.length > 7000) {
         copyText(body).then(ok => toast(ok ? '反馈内容较长，已复制，请在新打开的页面粘贴到正文' : '反馈内容较长，请先手动复制文本框内容'));
         window.open(newIssue, '_blank', 'noopener');
@@ -10275,8 +10415,14 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
     if (posterDl) posterDl.addEventListener('click', downloadPoster);
     const posterSh = $('#posterShare');
     if (posterSh) posterSh.addEventListener('click', () => {
+      cxTrack('poster_share');
       copyText(posterShareText || ('我在「码上学 CodeLab」学编程，一起来学：' + siteShareBase())).then(ok => toast(ok ? '✓ 已复制分享文案，可以发给好友了' : '复制失败，请手动复制海报或文本'));
     });
+    // 点击任何 GitHub 链接（开源仓库 / 提交 Issue）时记一次外链点击，不区分具体链接内容
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href*="github.com/"]') : null;
+      if (a) cxTrack('github_click', { view: currentView });
+    }, true);
     // 搜索
     $('#searchBtn').addEventListener('click', openSearch);
     $('#searchModal').addEventListener('mousedown', (e) => {
@@ -10320,6 +10466,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
         if (modalOpen) { closeSearch(); return; }
         const openModal = ['feedbackModal', 'historyModal', 'posterModal'].find(id => { const m = document.getElementById(id); return m && !m.hidden; });
         if (openModal) { closeModalById(openModal); return; }
+        if (exitAnyFullscreen()) return;
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -10602,6 +10749,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
     if (!modal) return;
     refreshFeedbackDiag();
     modal.hidden = false;
+    cxTrack('feedback_open', { view: currentView });
     setTimeout(() => { const d = $('#feedbackDesc'); if (d) { try { d.focus(); } catch (e) { /* ignore */ } } }, 30);
   }
   function closeModalById(id) {
@@ -10609,11 +10757,14 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
     if (m) m.hidden = true;
   }
   let posterShareText = '';
+  let posterCourseId = null;
   function openPoster(courseId) {
     const modal = $('#posterModal');
     const canvas = $('#posterCanvas');
     if (!modal || !canvas || !canvas.getContext) return;
     const course = courseId ? findCourse(courseId) : null;
+    posterCourseId = course ? course.id : null;
+    cxTrack('poster_open', { course: posterCourseId || 'all' });
     const W = 720, H = 960, S = 2;
     canvas.width = W * S; canvas.height = H * S;
     const ctx = canvas.getContext('2d');
@@ -10713,10 +10864,12 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
+          cxTrack('poster_download', { course: posterCourseId || 'all' });
           toast('已下载进度海报 ' + name);
         }, 'image/png');
       } else {
         const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = name; a.click();
+        cxTrack('poster_download', { course: posterCourseId || 'all' });
         toast('已下载进度海报');
       }
     } catch (e) { toast('海报下载失败：' + ((e && e.message) || e)); }
@@ -10760,6 +10913,7 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
   function handleRoute() {
     clearHero();
     clearVizTimers();
+    document.body.classList.remove('cx-fs-lock');
     const modal = $('#searchModal'); if (modal) modal.hidden = true;
     ['feedbackModal', 'historyModal', 'posterModal'].forEach(id => { const m = document.getElementById(id); if (m) m.hidden = true; });
     const mm = $('#mobileMenu'); if (mm) mm.hidden = true;
@@ -10817,10 +10971,13 @@ window.PROJECT_GUIDE = {"python":{"title":"成绩统计器","lang":"python","fil
       setActiveNav('home');
     } else {
       currentView = 'home';
-      setPageMeta('码上学 CodeLab · 交互式编程语言学习站', '码上学 CodeLab：边学边练的交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行。');
+      setPageMeta('码上学 CodeLab · 交互式编程语言学习站', '码上学 CodeLab：免费、免注册的边学边练交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行。');
       renderHome();
       setActiveNav('');
     }
+    cxTrack('screen', route.view === 'lesson'
+      ? { view: 'lesson', course: route.courseId, idx: route.idx }
+      : { view: currentView });
     window.scrollTo(0, 0);
   }
 

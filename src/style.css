@@ -1,6 +1,15 @@
 /* ============================================================
  * 码上学 CodeLab · 样式
  * ============================================================ */
+/* 等宽字体自托管（JetBrains Mono 可变字体 · 拉丁子集，约 40KB）；中文走系统字体，不再请求外部字体 CDN */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   --bg: #f6f8fb;
   --bg-grad-1: rgba(16, 185, 129, .10);
@@ -31,8 +40,8 @@
   --shadow-lg: 0 20px 50px rgba(15, 23, 42, .12);
   --radius: 16px;
   --radius-sm: 10px;
-  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 html[data-theme="dark"] {
@@ -153,7 +162,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   background: linear-gradient(120deg, #0d9f74, #2563eb 80%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-sub { font-size: 16.5px; line-height: 1.85; color: var(--text-2); margin: 0 0 28px; max-width: 520px; }
+.hero-sub { font-size: 16.5px; line-height: 1.85; color: var(--text-2); margin: 0 0 14px; max-width: 520px; }
+.hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 24px; font-size: 12.5px; color: var(--text-3); }
+.hero-trust span, .hero-trust a { display: inline-flex; align-items: center; gap: 5px; }
+.hero-trust span::before { content: "✓"; color: var(--brand); font-weight: 800; }
+.hero-trust a { color: var(--text-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.hero-trust a:hover { color: var(--brand-strong); text-decoration-color: var(--brand); }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 34px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -266,8 +280,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* 底部 */
 .site-footer { border-top: 1px solid var(--border); padding: 34px 0 42px; margin-top: 30px; color: var(--text-3); font-size: 13.5px; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-weight: 600; }
+.footer-meta { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--text-3); }
+.footer-links a { color: var(--brand-strong); font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.footer-links a:hover { text-decoration-color: currentColor; }
 
 /* ---------------- 课程学习页 ---------------- */
 .course-layout { display: flex; gap: 28px; align-items: flex-start; max-width: 1280px; margin: 0 auto; padding: 26px 24px 60px; }
@@ -407,6 +425,32 @@ html[data-theme="dark"] .lesson-article .lp code, html[data-theme="dark"] .llist
 .out-preview iframe { display: block; width: 100%; border: none; border-radius: 8px; background: #fff; }
 .code-note { padding: 10px 16px; font-size: 13px; line-height: 1.75; color: #8ea3c4; background: #0d1629; border-top: 1px solid rgba(255, 255, 255, .05); }
 .code-note::before { content: "💡 "; }
+
+/* 代码块全屏编辑（手机端写长代码时使用） */
+body.cx-fs-lock { overflow: hidden; }
+.code-btn .fs-ico-close { display: none; }
+.cx-fs .code-btn .fs-ico-open { display: none; }
+.cx-fs .code-btn .fs-ico-close { display: inline; }
+.code-block.cx-fs {
+  position: fixed; inset: 0; z-index: 90; margin: 0 !important; border-radius: 0; border: none; box-shadow: none;
+  display: flex; flex-direction: column; overflow: hidden; background: #0c1426;
+}
+.code-block.cx-fs .code-head { flex-shrink: 0; }
+.code-block.cx-fs .editor-wrap { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.code-block.cx-fs .editor-wrap .CodeMirror { flex: 1 1 auto; height: auto !important; min-height: 0; padding: 8px 0; font-size: 15px; line-height: 1.7; }
+.code-block.cx-fs .editor-wrap .CodeMirror-scroll { height: 100%; }
+.code-block.cx-fs .fallback-editor { flex: 1 1 auto; height: auto !important; min-height: 0; padding: 14px 16px; font-size: 15px; line-height: 1.7; }
+.code-block.cx-fs .run-output { flex: 0 0 auto; max-height: 42vh; overflow-y: auto; }
+.code-block.cx-fs .code-note, .code-block.cx-fs .ex-selftest { display: none; }
+.pg-grid.cx-fs {
+  position: fixed; inset: 0; z-index: 90; margin: 0; padding: 12px; background: var(--bg); overflow-y: auto;
+  grid-template-columns: 1fr; align-content: start; gap: 12px;
+}
+.pg-grid.cx-fs .pg-panel { height: 52vh; min-height: 0; }
+.pg-grid.cx-fs .pg-panel .editor-wrap .CodeMirror { flex: 1 1 auto; height: auto !important; min-height: 0; }
+.pg-grid.cx-fs .pg-panel .fallback-editor { flex: 1 1 auto; height: auto !important; min-height: 0; }
+.pg-grid.cx-fs .pg-output { min-height: 32vh; }
+.pg-grid.cx-fs .pg-output .out-body { min-height: 180px; }
 
 /* 测验 */
 .quiz-card { margin: 26px 0 8px; padding: 20px 22px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
@@ -712,6 +756,10 @@ html[data-theme="dark"] .search-item-snippet mark { color: #e6edf7; }
   .code-btn kbd { display: none; }
   .code-btn.copy { display: none; }
   .code-btn.reset { display: inline-flex; }
+  /* 全屏编辑时输入框字号 16px，避免 iOS 聚焦时自动放大页面 */
+  .code-block.cx-fs .editor-wrap .CodeMirror, .code-block.cx-fs .fallback-editor { font-size: 16px; }
+  .code-block.cx-fs .run-output { max-height: 38vh; }
+  .hero-trust { gap: 5px 12px; font-size: 12px; }
   .autosave { font-size: 10.5px; }
   .lesson-nav { flex-direction: column-reverse; align-items: stretch; }
   .lesson-nav .btn { width: 100%; }

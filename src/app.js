@@ -10,6 +10,20 @@
   const LS_KEY = 'msxue_state_v1';
   const SITE_URL = 'https://warmawa.github.io/codelab/';
   const GITHUB_REPO = 'warmawa/codelab';
+
+  /* ---------------- 匿名访问统计（配置在根目录 analytics.js，默认关闭） ---------------- */
+  // 只上报页面与操作事件，不包含代码内容、输入文本或任何个人身份信息；未配置时为空操作。
+  function cxTrack(event, props) {
+    try {
+      if (typeof window.cxTrack === 'function') window.cxTrack(event, props);
+    } catch (e) { /* 统计失败不影响学习 */ }
+  }
+  function analyticsEnabled() {
+    return !!window.CX_ANALYTICS_ON;
+  }
+
+  // 代码块工具栏的「全屏」按钮（课程示例 / 练习 / 练习场共用）
+  const FS_BTN_HTML = '<button type="button" class="code-btn fullscreen" title="全屏编辑" aria-label="全屏编辑" aria-pressed="false"><svg class="fs-ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="fs-ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></svg><span class="fs-label">全屏</span></button>';
   // 分享链接：线上访问时用当前地址，本地双击打开（file://）时回退到正式站点地址
   function siteShareBase() {
     try {
@@ -1346,6 +1360,44 @@
     };
   }
 
+  /* ---------------- 代码块全屏编辑 ---------------- */
+  // 给按钮与目标容器（.code-block 或 .pg-grid）绑定全屏开关；按 Esc 或再次点击退出
+  function bindFullscreenToggle(btn, target, getEditor) {
+    if (!btn || !target) return;
+    const label = $('.fs-label', btn);
+    let on = false;
+    const apply = (next) => {
+      if (next === on) return;
+      on = next;
+      target.classList.toggle('cx-fs', on);
+      document.body.classList.toggle('cx-fs-lock', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? '退出全屏（Esc）' : '全屏编辑';
+      if (label) label.textContent = on ? '退出' : '全屏';
+      const ed = getEditor && getEditor();
+      if (!ed) return;
+      cxTrack('fullscreen_edit', { on: on ? 1 : 0 });
+      requestAnimationFrame(() => {
+        ed.refresh();
+        if (on) { try { ed.focus(); } catch (e) { /* ignore */ } }
+      });
+      // 布局稳定后再刷新一次，避免 CodeMirror 尺寸测量滞后导致光标错位
+      setTimeout(() => ed.refresh(), 140);
+    };
+    btn.addEventListener('click', () => apply(!on));
+    target.__cxExitFs = () => apply(false);
+  }
+  function exitAnyFullscreen() {
+    let closed = false;
+    $$('.cx-fs').forEach(el => {
+      if (typeof el.__cxExitFs === 'function') { el.__cxExitFs(); closed = true; }
+    });
+    if (document.body.classList.contains('cx-fs-lock') && !document.querySelector('.cx-fs')) {
+      document.body.classList.remove('cx-fs-lock');
+    }
+    return closed;
+  }
+
   /* ---------------- 概念可视化（递归 / 作用域 / 赋值与比较 / 指针与引用） ---------------- */
   const CONCEPT_MAP = {
     'python-2': ['assign'], 'python-3': ['assign'], 'python-6': ['scope', 'recursion'],
@@ -1791,6 +1843,12 @@
               <div class="hero-badge"><span class="dot"></span>${COURSES.length} 门课程 · ${totalLessons} 节互动课 · ${totalEx} 道动手练习 · 浏览器直接运行</div>
               <h1>学编程，不如<br><em>马上敲一遍</em></h1>
               <p class="hero-sub">码上学是一个为初学者打造的交互式编程学习站。像读教程一样轻松，却能手写代码、实时运行、边学边测、动手做题——不用装任何软件，打开就能学。</p>
+              <div class="hero-trust">
+                <span>学习进度只存本机</span>
+                <span>免注册</span>
+                <span>免费使用</span>
+                <a href="https://github.com/${GITHUB_REPO}" target="_blank" rel="noopener">开源代码 · GitHub ↗</a>
+              </div>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="${ctaHash}" id="heroCta">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>${ctaText}
@@ -1966,7 +2024,14 @@
               <span class="logo-mark" style="width:30px;height:30px;border-radius:8px;font-size:12px;">&gt;_</span>
               码上学 CodeLab · 边学边练的交互式编程学习站
             </div>
-            <div>课程体系参考 runoob.com，所有示例均可直接运行（Python / C / C++ / Java 为教学版解释器，Python 可切换真实 Pyodide 模式，JS 在隔离 Worker 中运行）</div>
+            <div class="footer-meta">
+              <div>课程体系参考 runoob.com，所有示例均可直接运行（Python / C / C++ / Java 为教学版解释器，Python 可切换真实 Pyodide 模式，JS 在隔离 Worker 中运行）</div>
+              <div class="footer-links">
+                <a href="https://github.com/${GITHUB_REPO}" target="_blank" rel="noopener">开源仓库 GitHub ↗</a>
+                <span>学习进度只保存在本机浏览器，无需注册</span>
+                ${analyticsEnabled() ? '<span>站点仅做匿名访问统计（不记录代码内容与个人信息）</span>' : ''}
+              </div>
+            </div>
           </div>
         </footer>
       </div>`;
@@ -2013,6 +2078,7 @@
             <button type="button" class="code-btn history" title="查看历史快照并恢复">🕘 历史</button>
             <button type="button" class="code-btn copy" title="复制当前代码">⧉ 复制</button>
             <button type="button" class="code-btn reset" title="恢复为示例代码">↺ 重置</button>
+            ${FS_BTN_HTML}
             <button type="button" class="code-btn run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>运行<kbd>Ctrl ⏎</kbd></button>
           </div>
         </div>
@@ -2092,6 +2158,7 @@
               <button type="button" class="code-btn fmt ex-fmt" title="整理缩进（不改变逻辑）">⌘ 整理</button>
               <button type="button" class="code-btn history ex-history" title="查看历史快照并恢复">🕘 历史</button>
               <button type="button" class="code-btn reset ex-reset" title="恢复为起始代码">↺ 重置</button>
+              ${FS_BTN_HTML}
               <button type="button" class="code-btn run ex-run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>运行并测试</button>
             </div>
           </div>
@@ -2166,6 +2233,7 @@
           statusEl.className = 'out-status ok';
           statusEl.textContent = '已渲染';
           if (iframe) { iframe.srcdoc = ''; setTimeout(() => { iframe.srcdoc = buildPreviewDoc(code); }, 30); }
+          cxTrack('code_run', { where: 'lesson', lang: 'html', ok: 1 });
           return;
         }
         if (outBody) outBody.textContent = '';
@@ -2188,18 +2256,21 @@
             statusEl.className = 'out-status err';
             statusEl.textContent = res.timeout ? '已超时停止' : res.stopped ? '已停止运行' : '运行出错 · ' + res.ms + ' ms';
             if (editor) editor.markError(res.line);
+            cxTrack('code_run', { where: 'lesson', lang: block.lang, ok: 0 });
           } else {
             statusEl.className = 'out-status ok';
             statusEl.textContent = '运行成功 · ' + res.ms + ' ms';
             recordActivity('run');
             bumpStat('run');
             save();
+            cxTrack('code_run', { where: 'lesson', lang: block.lang, ok: 1 });
           }
         } catch (e) {
           if (outBody) outBody.textContent = '';
           if (outErr) outErr.textContent = (e && e.message) || String(e);
           statusEl.className = 'out-status err';
           statusEl.textContent = '运行失败';
+          cxTrack('code_run', { where: 'lesson', lang: block.lang, ok: 0 });
         } finally {
           currentJob = null;
           setRunning(false);
@@ -2207,6 +2278,7 @@
       };
 
       editor = makeEditor(textarea, block.lang, doRun);
+      bindFullscreenToggle($('.code-btn.fullscreen', el), el, () => editor);
       runBtn.addEventListener('click', doRun);
 
       let saveTimer = null;
@@ -2303,6 +2375,7 @@
       const isHtml = course.id === 'html' || ex.kind === 'html';
       const editorLang = isHtml ? 'html' : (course.id === 'dsa' ? 'python' : course.id);
       const editor = makeEditor(textarea, editorLang, () => doRunEx());
+      bindFullscreenToggle($('.code-btn.fullscreen', card), $('.ex-editor-block', card), () => editor);
       const runBtn = $('.ex-run', card);
       const resetBtn = $('.ex-reset', card);
       const fmtBtn = $('.ex-fmt', card);
@@ -2519,7 +2592,10 @@
             return;
           }
           m.attempts = (m.attempts || 0) + 1;
-          if (!isRetry) bumpStat('ex', passed === total);
+          if (!isRetry) {
+            bumpStat('ex', passed === total);
+            cxTrack('exercise_run', { course: course.id, lesson: ch.id, ok: passed === total ? 1 : 0, tests: total });
+          }
           const failRes = valid.find(o => !o.ok && o.res);
           setLastRun({ where: '练习 · ' + ex.title, lang: editorLang, code, stdin: ex.tests && ex.tests[0] ? (ex.tests[0].stdin || '') : '', res: failRes ? failRes.res : { output: '', error: null, hint: '' } });
           if (passed === total) {
@@ -2537,6 +2613,7 @@
             if (!wasSolved) {
               store.ex[ch.id] = true;
               recordActivity('ex');
+              cxTrack('exercise_pass', { course: course.id, lesson: ch.id, independent: usedAnswer ? 0 : 1 });
             }
             if (wasWrong) toast('🎉 错题订正成功，已安排下次间隔复习！');
             else if (usedAnswer) toast('✓ 测试通过（参考完成）：建议重置后独立再写一遍');
@@ -2912,6 +2989,7 @@
             store.quiz[ch.id] = true;
             if (isRedo) { qm.reviewCorrect = (qm.reviewCorrect || 0) + 1; qm.redoPass = true; }
             bumpStat('quiz', true);
+            cxTrack('quiz_answer', { course: course.id, lesson: ch.id, ok: 1, redo: isRedo ? 1 : 0 });
             save();
             explain.className = 'quiz-explain show';
             if (isRedo) {
@@ -2938,6 +3016,7 @@
             btn.disabled = true;
             addWrong(ch.id, 'quiz');
             bumpStat('quiz', false);
+            cxTrack('quiz_answer', { course: course.id, lesson: ch.id, ok: 0, redo: isRedo ? 1 : 0 });
             save();
             const mis = (q.misconceptions && (q.misconceptions[pick] || q.misconceptions[String(pick)])) ||
               ('“' + q.options[pick] + '”不符合题意。' + (q.explain || '再对照知识点想一想正确选项。'));
@@ -2969,6 +3048,7 @@
       if (!store.done[ch.id]) {
         store.done[ch.id] = true;
         recordActivity('read');
+        cxTrack('lesson_done', { course: course.id, lesson: ch.id });
         save();
         refreshProgress();
         if (idx < total - 1) toast('🎉 已完成本节，继续加油！');
@@ -3446,8 +3526,9 @@
               <div class="code-actions">
                 <span class="autosave${hasSaved ? ' show' : ''}" id="pgSaveFlag">✓ 已自动保存</span>
                 <button type="button" class="code-btn" id="pgFmt" title="整理缩进（不改变逻辑）">⌘ 整理</button>
-                <button type="button" class="code-btn" id="pgHistory" title="查看历史快照并恢复">🕘 历史</button>
-                <button type="button" class="code-btn" id="pgCopy" title="复制当前代码">⧉ 复制</button>
+                <button type="button" class="code-btn history" id="pgHistory" title="查看历史快照并恢复">🕘 历史</button>
+                <button type="button" class="code-btn copy" id="pgCopy" title="复制当前代码">⧉ 复制</button>
+                <button type="button" class="code-btn fullscreen" id="pgFs" title="全屏编辑" aria-label="全屏编辑" aria-pressed="false"><svg class="fs-ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="fs-ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></svg><span class="fs-label">全屏</span></button>
                 <button type="button" class="code-btn run" id="pgRun"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>运行<kbd>Ctrl ⏎</kbd></button>
               </div>
             </div>
@@ -3550,6 +3631,7 @@
         statusEl.textContent = '实时预览';
         iframe.srcdoc = '';
         setTimeout(() => { iframe.srcdoc = buildPreviewDoc(code); }, 30);
+        cxTrack('code_run', { where: 'playground', lang: 'html', ok: 1 });
         return;
       }
       previewEl.hidden = true;
@@ -3595,6 +3677,7 @@
           statusEl.className = 'out-status err';
           statusEl.textContent = res.timeout ? '已超时停止' : res.stopped ? '已停止运行' : '运行出错 · ' + res.ms + ' ms';
           editor.markError(res.line);
+          cxTrack('code_run', { where: 'playground', lang: runLang, ok: 0 });
         } else {
           statusEl.className = 'out-status ok';
           const modeTag = res.pyodide ? '真实 Python' : (usePyodide && res.fallback ? '教学引擎' : (runLang === 'python' ? '教学引擎' : ''));
@@ -3602,12 +3685,14 @@
           recordActivity('run');
           bumpStat('run');
           save();
+          cxTrack('code_run', { where: 'playground', lang: runLang, ok: 1 });
         }
       } catch (e) {
         outEl.textContent = '';
         errEl.textContent = (e && e.message) || String(e);
         statusEl.className = 'out-status err';
         statusEl.textContent = '运行失败';
+        cxTrack('code_run', { where: 'playground', lang: runLang, ok: 0 });
       } finally {
         currentJob = null;
         setRunning(false);
@@ -3615,6 +3700,7 @@
     };
 
     editor = makeEditor(textarea, lang, doRun);
+    bindFullscreenToggle($('#pgFs'), $('.pg-grid', app), () => editor);
     pushHistory('pg:' + lang, editor.getValue());
     runBtn.addEventListener('click', doRun);
     editor.onChange(() => { editor.clearError(); persist(); });
@@ -4344,6 +4430,7 @@
       const desc = ($('#feedbackDesc') && $('#feedbackDesc').value || '').trim();
       const diag = ($('#feedbackDiag') && $('#feedbackDiag').value || '').trim();
       const text = (desc ? desc + '\n\n' : '') + diag;
+      cxTrack('feedback_copy');
       copyText(text).then(ok => toast(ok ? '✓ 已复制反馈内容，可直接粘贴发送' : '复制失败，请手动全选文本框复制'));
     });
     const fbDownload = $('#feedbackDownload');
@@ -4353,6 +4440,7 @@
       const d = new Date();
       const name = `码上学-反馈-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.txt`;
       downloadBlob(name, (desc ? desc + '\n\n' : '') + diag, 'text/plain;charset=utf-8');
+      cxTrack('feedback_download');
       toast('已下载反馈文件 ' + name);
     });
     const fbIssue = $('#feedbackIssue');
@@ -4363,6 +4451,7 @@
       const title = '问题反馈：' + (desc ? desc.split('\n')[0].slice(0, 40) : '请简单描述你遇到的问题');
       const newIssue = 'https://github.com/' + GITHUB_REPO + '/issues/new';
       const url = newIssue + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+      cxTrack('feedback_issue');
       if (url.length > 7000) {
         copyText(body).then(ok => toast(ok ? '反馈内容较长，已复制，请在新打开的页面粘贴到正文' : '反馈内容较长，请先手动复制文本框内容'));
         window.open(newIssue, '_blank', 'noopener');
@@ -4375,8 +4464,14 @@
     if (posterDl) posterDl.addEventListener('click', downloadPoster);
     const posterSh = $('#posterShare');
     if (posterSh) posterSh.addEventListener('click', () => {
+      cxTrack('poster_share');
       copyText(posterShareText || ('我在「码上学 CodeLab」学编程，一起来学：' + siteShareBase())).then(ok => toast(ok ? '✓ 已复制分享文案，可以发给好友了' : '复制失败，请手动复制海报或文本'));
     });
+    // 点击任何 GitHub 链接（开源仓库 / 提交 Issue）时记一次外链点击，不区分具体链接内容
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href*="github.com/"]') : null;
+      if (a) cxTrack('github_click', { view: currentView });
+    }, true);
     // 搜索
     $('#searchBtn').addEventListener('click', openSearch);
     $('#searchModal').addEventListener('mousedown', (e) => {
@@ -4420,6 +4515,7 @@
         if (modalOpen) { closeSearch(); return; }
         const openModal = ['feedbackModal', 'historyModal', 'posterModal'].find(id => { const m = document.getElementById(id); return m && !m.hidden; });
         if (openModal) { closeModalById(openModal); return; }
+        if (exitAnyFullscreen()) return;
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -4702,6 +4798,7 @@
     if (!modal) return;
     refreshFeedbackDiag();
     modal.hidden = false;
+    cxTrack('feedback_open', { view: currentView });
     setTimeout(() => { const d = $('#feedbackDesc'); if (d) { try { d.focus(); } catch (e) { /* ignore */ } } }, 30);
   }
   function closeModalById(id) {
@@ -4709,11 +4806,14 @@
     if (m) m.hidden = true;
   }
   let posterShareText = '';
+  let posterCourseId = null;
   function openPoster(courseId) {
     const modal = $('#posterModal');
     const canvas = $('#posterCanvas');
     if (!modal || !canvas || !canvas.getContext) return;
     const course = courseId ? findCourse(courseId) : null;
+    posterCourseId = course ? course.id : null;
+    cxTrack('poster_open', { course: posterCourseId || 'all' });
     const W = 720, H = 960, S = 2;
     canvas.width = W * S; canvas.height = H * S;
     const ctx = canvas.getContext('2d');
@@ -4813,10 +4913,12 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
+          cxTrack('poster_download', { course: posterCourseId || 'all' });
           toast('已下载进度海报 ' + name);
         }, 'image/png');
       } else {
         const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = name; a.click();
+        cxTrack('poster_download', { course: posterCourseId || 'all' });
         toast('已下载进度海报');
       }
     } catch (e) { toast('海报下载失败：' + ((e && e.message) || e)); }
@@ -4860,6 +4962,7 @@
   function handleRoute() {
     clearHero();
     clearVizTimers();
+    document.body.classList.remove('cx-fs-lock');
     const modal = $('#searchModal'); if (modal) modal.hidden = true;
     ['feedbackModal', 'historyModal', 'posterModal'].forEach(id => { const m = document.getElementById(id); if (m) m.hidden = true; });
     const mm = $('#mobileMenu'); if (mm) mm.hidden = true;
@@ -4917,10 +5020,13 @@
       setActiveNav('home');
     } else {
       currentView = 'home';
-      setPageMeta('码上学 CodeLab · 交互式编程语言学习站', '码上学 CodeLab：边学边练的交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行。');
+      setPageMeta('码上学 CodeLab · 交互式编程语言学习站', '码上学 CodeLab：免费、免注册的边学边练交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行。');
       renderHome();
       setActiveNav('');
     }
+    cxTrack('screen', route.view === 'lesson'
+      ? { view: 'lesson', course: route.courseId, idx: route.idx }
+      : { view: currentView });
     window.scrollTo(0, 0);
   }
 

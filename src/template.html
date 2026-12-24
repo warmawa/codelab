@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>码上学 CodeLab · 交互式编程语言学习站</title>
-<meta name="description" content="码上学 CodeLab：边学边练的交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线运行。">
+<meta name="description" content="码上学 CodeLab：免费、免注册的交互式编程学习站，支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线运行，边学边练，学习进度只保存在本机浏览器。">
 <link rel="canonical" href="https://warmawa.github.io/codelab/">
 <meta name="theme-color" content="#10b981">
+<link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M18 22l10 10-10 10' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:title" content="码上学 CodeLab · 交互式编程语言学习站">
-<meta property="og:description" content="边学边练的交互式编程学习站：支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行，含自动评测、错题复习与结课项目课。">
+<meta property="og:description" content="免费、免注册的交互式编程学习站：支持 Python、C、C++、Java、JavaScript、HTML/CSS 与数据结构算法在线交互运行，含自动评测、错题复习与结课项目课，学习进度只存在本机。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="码上学 CodeLab">
 <meta property="og:locale" content="zh_CN">
@@ -20,11 +21,13 @@
 <meta property="og:image:alt" content="码上学 CodeLab · 学编程，不如马上敲一遍">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="码上学 CodeLab · 交互式编程语言学习站">
-<meta name="twitter:description" content="边学边练的交互式编程学习站，浏览器打开就能学编程。">
+<meta name="twitter:description" content="边学边练的交互式编程学习站，浏览器打开就能学编程，免费免注册。">
 <meta name="twitter:image" content="https://warmawa.github.io/codelab/og-cover.png">
 <style>
 /*__CSS__*/
 </style>
+<!-- 访问统计配置（默认关闭，不填写 ID 不会加载任何第三方脚本）；说明见 analytics.js -->
+<script src="analytics.js"></script>
 <script>
 /* 首页优先渲染：CodeMirror 按需加载（进入课程或练习场时才请求），插件并行加载，失败自动降级为普通文本域 */
 (function () {
@@ -42,7 +45,7 @@
     if (onerr) l.onerror = onerr;
     document.head.appendChild(l);
   }
-  addCss('https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+  // 中文字体使用系统字体栈（苹方 / 鸿蒙 / 微软雅黑），不再请求第三方字体 CDN；等宽字体自托管在 fonts/ 目录
   function loadScript(url, timeout) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
